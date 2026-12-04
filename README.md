@@ -105,8 +105,8 @@ cd extension && npm ci && npm run build
 
 In Chrome open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select
 `extension/dist`. Sign in with the address you open Hirelane at (for example `localhost:3000`).
-The extension reads a page only when you click its button, and asks for access to your Hirelane
-server and nothing else.
+The extension reads a page only when you click its button. It needs no access to other sites: your
+Hirelane server accepts it through CORS.
 
 ## API
 

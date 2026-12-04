@@ -17,7 +17,8 @@ in the background, other tabs, or your browsing history.
   extension storage. Your password is not stored.
 - When you press "Save to Hirelane" it sends the posting details, after you have reviewed them,
   to your Hirelane server only.
-- It asks for access to your Hirelane server's address and no other site.
+- It requests no access to any website. It reads the open tab only through the click-time
+  `activeTab` permission.
 
 No data is sold, shared with third parties, or used for advertising or analytics.
 Signing out deletes the stored session. Removing the extension deletes all of its local data.

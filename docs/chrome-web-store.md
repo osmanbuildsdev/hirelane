@@ -32,6 +32,6 @@ Submit early: review can take several days.
 - `activeTab`: read the posting on the current tab when the user clicks the extension.
 - `scripting`: run the reader script in that tab at that moment.
 - `storage`: keep the server address and session.
-- Optional host permission: reach the Hirelane server address the user enters at sign-in.
+- No host permissions: the Hirelane server allows the extension through CORS.
 - **Single purpose:** save job postings to the user's Hirelane server.
 - **Data use:** no data is sold or transferred to third parties; no remote code.

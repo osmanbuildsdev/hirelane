@@ -25,6 +25,9 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Vite answers CORS preflights itself; let the browser extension through in development
+    // (production goes through nginx, where the API's own CORS rules apply).
+    cors: { origin: [/^https?:\/\/(?:[^:]+\.)?localhost(?::\d+)?$/, /^https?:\/\/127\.0\.0\.1(?::\d+)?$/, /^chrome-extension:\/\//] },
     proxy: { '/api': 'http://localhost:8080' },
   },
   test: {
