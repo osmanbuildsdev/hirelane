@@ -1,3 +1,4 @@
+import type { Profile } from '../autofill/types'
 import type { CapturedJob } from '../content/types'
 
 type Session = { server: string; email: string; accessToken: string; refreshToken: string }
@@ -55,6 +56,9 @@ async function problem(res: Response): Promise<ApiError> {
 
 const LAST = 'hirelane.last'
 
+/** chrome.storage.session key: the application saved last, so a form on another site can use its posting. */
+export const LAST_CAPTURE = 'hirelane.lastCapture'
+
 /** Server and email from the last sign-in, to prefill the form. */
 export async function lastLogin(): Promise<{ server: string; email: string } | null> {
   const data = await chrome.storage.local.get(LAST)
@@ -92,14 +96,17 @@ async function refresh(s: Session): Promise<Session | null> {
   return next
 }
 
-export async function capture(job: CapturedJob): Promise<CaptureResult> {
+/** An authenticated API call. Refreshes the access token once on 401; signs out if that fails. */
+async function authed(path: string, init: RequestInit = {}): Promise<Response> {
   let session = await loadSession()
   if (!session) throw new ApiError(401, 'signed out')
   const send = (s: Session) =>
-    fetch(`${s.server}/api/v1/capture`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.accessToken}` },
-      body: JSON.stringify(job),
+    fetch(`${s.server}/api/v1${path}`, {
+      ...init,
+      headers: {
+        ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+        Authorization: `Bearer ${s.accessToken}`,
+      },
     })
   let res = await send(session)
   if (res.status === 401) {
@@ -111,5 +118,38 @@ export async function capture(job: CapturedJob): Promise<CaptureResult> {
     res = await send(session)
   }
   if (!res.ok) throw await problem(res)
-  return (await res.json()) as CaptureResult
+  return res
+}
+
+async function json<T>(path: string, init: RequestInit = {}): Promise<T> {
+  return (await (await authed(path, init)).json()) as T
+}
+
+export const capture = (job: CapturedJob) =>
+  json<CaptureResult>('/capture', { method: 'POST', body: JSON.stringify(job) })
+
+export const fetchProfile = () => json<Profile>('/profile')
+
+export const fetchAiStatus = () => json<{ enabled: boolean; local: boolean }>('/ai/status')
+
+export type AutofillQuestion = { id: string; label: string; type: string; maxLength?: number; options?: string[] }
+export type AutofillAnswer = { id: string; answer: string; confidence: 'high' | 'medium' | 'low' }
+
+export const fetchAnswers = (body: {
+  applicationId?: string
+  job: { url: string; title: string; companyName: string; description: string }
+  questions: AutofillQuestion[]
+}) =>
+  json<{ applicationId: string | null; answers: AutofillAnswer[] }>('/autofill/answers', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+
+/** The default résumé as a PDF, or null when the user has none. */
+export async function fetchDefaultResume(): Promise<{ name: string; blob: Blob } | null> {
+  const list = await json<{ id: string; isDefault: boolean; originalFilename: string | null; label: string }[]>('/resumes')
+  const resume = list.find((r) => r.isDefault) ?? list[0]
+  if (!resume) return null
+  const blob = await (await authed(`/resumes/${resume.id}/file`)).blob()
+  return { name: resume.originalFilename ?? `${resume.label}.pdf`, blob }
 }

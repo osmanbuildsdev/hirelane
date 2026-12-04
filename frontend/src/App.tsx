@@ -13,6 +13,7 @@ const ApplicationsPage = lazy(() =>
 const ResumesPage = lazy(() => import('@/features/resumes/ResumesPage').then((m) => ({ default: m.ResumesPage })))
 const RemindersPage = lazy(() => import('@/features/reminders/RemindersPage').then((m) => ({ default: m.RemindersPage })))
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const ProfilePage = lazy(() => import('@/features/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })))
 const SettingsPage = lazy(() => import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })))
 
 /** Deep links like /applications/<id> open the drawer over the table. */
@@ -48,6 +49,7 @@ export function App() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="resumes" element={<ResumesPage />} />
           <Route path="reminders" element={<RemindersPage />} />
+          <Route path="profile" element={<ProfilePage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Route>

@@ -42,4 +42,9 @@ button, .button {
 .link:hover { color: var(--ink); text-decoration: underline; }
 .message { margin: 0 0 10px; padding: 8px 10px; border-radius: 6px; background: var(--warn-tint); color: var(--warn-ink); }
 .message.ok { background: var(--accent-tint); color: #17603f; }
+.autofill { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.secondary { width: 100%; }
+.secondary:hover { background: var(--canvas); }
+.secondary:disabled { opacity: 0.6; cursor: default; }
+a.link { font-size: 12px; text-decoration: underline; }
 [hidden] { display: none !important; }

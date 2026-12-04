@@ -1,4 +1,4 @@
-import { BarChart3, Bell, Columns3, FileText, List, LogOut, SlidersHorizontal, type LucideIcon } from 'lucide-react'
+import { BarChart3, Bell, Columns3, FileText, List, LogOut, SlidersHorizontal, UserRound, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, useNavigate } from 'react-router'
 import { Logo } from '@/components/Logo'
@@ -56,6 +56,7 @@ export function AppShell() {
     { to: '/applications', label: t('nav.applications'), icon: List, count: board.data?.length },
     { to: '/dashboard', label: t('nav.dashboard'), icon: BarChart3 },
     { to: '/resumes', label: t('nav.resumes'), icon: FileText, count: resumes.data?.length },
+    { to: '/profile', label: t('nav.profile'), icon: UserRound },
     { to: '/reminders', label: t('nav.reminders'), icon: Bell, alert: reminders.data?.length },
   ]
 
