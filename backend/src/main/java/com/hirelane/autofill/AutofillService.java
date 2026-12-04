@@ -5,17 +5,20 @@ import com.hirelane.ai.AiStatusService;
 import com.hirelane.ai.KeywordExtractor;
 import com.hirelane.application.ApplicationService;
 import com.hirelane.application.dto.ApplicationResponse;
-import com.hirelane.autofill.dto.AnswerDrafts;
 import com.hirelane.autofill.dto.AutofillRequest;
 import com.hirelane.autofill.dto.AutofillRequest.Question;
 import com.hirelane.autofill.dto.AutofillResponse;
 import com.hirelane.autofill.dto.AutofillResponse.Answer;
+import com.hirelane.autofill.dto.OneAnswer;
 import com.hirelane.capture.JobUrls;
 import com.hirelane.common.BadRequestException;
+import com.hirelane.common.ServiceUnavailableException;
 import com.hirelane.profile.BankAnswerService;
+import com.hirelane.profile.ProfileData;
 import com.hirelane.profile.ProfileService;
 import com.hirelane.profile.dto.BankAnswerResponse;
 import com.hirelane.resume.ResumeService;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -27,6 +30,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -35,13 +40,41 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Writes answers to open application questions, tailored to one posting, from the user's profile,
- * résumé and answer bank. Inputs are read in short transactions; the model runs outside them.
+ * résumé and answer bank. Each question gets its own short model call: small local models answer
+ * one focused question far better than a whole form at once. Inputs are read in short transactions;
+ * the model runs outside them.
  */
 @Service
 public class AutofillService {
 
   /** Length cap for a free-text field that declares no maxlength. */
   static final int DEFAULT_MAX_LENGTH = 2000;
+
+  /** Short answers are facts (a date, a number); a made-up fact is removed, not just flagged. */
+  static final int FACT_LENGTH = 60;
+
+  /** Time for one form. Questions still waiting when it runs out are left for the user. */
+  static final Duration BUDGET = Duration.ofSeconds(150);
+
+  /**
+   * Questions only the user can answer truthfully. "How did you hear about us" has no source to
+   * draw from, and work authorization, visa and sponsorship answers are legal statements: a wrong
+   * one can cost the job or worse.
+   */
+  static final Pattern LEFT_TO_USER =
+      Pattern.compile(
+          "hear(d)? about|how did you (find|learn|come across)|who referred|referr(al|ed)"
+              + "|nereden (duy|öğren|ogren)|nasıl (duy|öğren)|nasil (duy|ogren)|referans"
+              + "|authori[sz]ed to work|work authori[sz]ation|sponsor|\\bvisa\\b|work permit"
+              + "|right to work|çalışma izni|calisma izni|\\bvize",
+          Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+  private static final Pattern TR_LETTERS = Pattern.compile("[çğıöşüÇĞİÖŞÜ]");
+  private static final Pattern TR_WORDS =
+      Pattern.compile(
+          "\\b(ve|bir|neden|nedir|nasil|misin|musun|misiniz|musunuz|icin|hakkinda|lutfen|hangi|kac)\\b",
+          Pattern.CASE_INSENSITIVE);
+  private static final Pattern NUMBER = Pattern.compile("\\d+");
 
   private static final Set<String> CONFIDENCE = Set.of("high", "medium", "low");
   private static final TypeReference<Map<String, Object>> MAP = new TypeReference<>() {};
@@ -65,7 +98,7 @@ public class AutofillService {
       AiClient ai,
       AiStatusService status,
       JsonMapper json,
-      @Value("classpath:prompts/answers.st") Resource template) {
+      @Value("classpath:prompts/answer.st") Resource template) {
     this.applications = applications;
     this.resumes = resumes;
     this.profiles = profiles;
@@ -76,6 +109,10 @@ public class AutofillService {
     this.json = json;
     this.template = template;
   }
+
+  /** Everything every question of one form is answered from. */
+  record Context(
+      Map<String, Object> params, Map<String, UUID> refs, String sources, Set<String> known) {}
 
   public AutofillResponse answer(UUID userId, AutofillRequest req) {
     ai.requireEnabled();
@@ -97,7 +134,8 @@ public class AutofillService {
     String resumeText =
         resumeId == null ? "" : ai.truncate(resumes.load(userId, resumeId).getExtractedText());
 
-    var profile = profiles.get(userId).forAi();
+    ProfileData full = profiles.get(userId);
+    var profile = full.forAi();
     List<BankAnswerResponse> answers = bank.list(userId);
     if (profile.isEmpty() && answers.isEmpty() && resumeText.isBlank()) {
       throw new BadRequestException(
@@ -121,16 +159,50 @@ public class AutofillService {
     params.put("profile", orNone(profileText));
     params.put("resume", orNone(resumeText));
     params.put("bank", orNone(bankText.toString().strip()));
-    params.put("questions", formatQuestions(req.questions()));
+    String sources = String.join("\n", profileText, resumeText, bankText, jobText);
+    var ctx = new Context(params, refs, sources, keywords.extract(sources));
 
-    AnswerDrafts drafts = ai.call("autofill", template, params, AnswerDrafts.class);
+    long deadline = System.nanoTime() + BUDGET.toNanos();
+    List<Answer> out = new ArrayList<>();
+    boolean anyAnswered = false;
+    for (Question q : req.questions()) {
+      if (leftToUser(q.label()) || System.nanoTime() > deadline) {
+        out.add(empty(q));
+        continue;
+      }
+      try {
+        out.add(answerOne(ctx, q, languageFor(q.label(), full.answerLanguage())));
+        anyAnswered = true;
+      } catch (ServiceUnavailableException e) {
+        // The model is down: say so, unless some answers already came back.
+        if (!anyAnswered) throw e;
+        out.add(empty(q));
+      }
+    }
+    return new AutofillResponse(app == null ? null : app.id(), status.modelId(), out);
+  }
 
-    Set<String> known =
-        keywords.extract(String.join("\n", profileText, resumeText, bankText, jobText));
-    return new AutofillResponse(
-        app == null ? null : app.id(),
-        status.modelId(),
-        sanitize(drafts, req.questions(), refs, known, keywords::extract));
+  private Answer answerOne(Context ctx, Question q, String language) {
+    Map<String, Object> params = new HashMap<>(ctx.params());
+    params.put("question", oneLine(q.label()));
+    params.put("language", language);
+    params.put("constraint", constraintFor(q));
+    OneAnswer raw = ai.call("autofill", template, params, OneAnswer.class);
+    if (raw != null && wrongLanguage(raw.answer(), language)) {
+      // Small models drift into the language of the sources; ask once more, firmly.
+      params.put(
+          "constraint",
+          constraintFor(q)
+              + "\nThe answer MUST be written in "
+              + language
+              + ". Translate the facts if the sources use another language.");
+      raw = ai.call("autofill", template, params, OneAnswer.class);
+    }
+    Answer a = clean(q, raw, ctx.refs(), ctx.known(), ctx.sources(), keywords::extract);
+    if (!a.answer().isEmpty() && wrongLanguage(a.answer(), language)) {
+      return new Answer(a.id(), a.answer(), "low", a.usedAnswerIds());
+    }
+    return a;
   }
 
   private ApplicationResponse findApplication(UUID userId, AutofillRequest req) {
@@ -139,53 +211,100 @@ public class AutofillService {
     return applications.findByJobUrl(userId, JobUrls.normalize(req.job().url())).orElse(null);
   }
 
+  static boolean leftToUser(String label) {
+    return label != null && LEFT_TO_USER.matcher(label).find();
+  }
+
   /**
-   * Never trust model output blindly: one answer per asked question in the asked order, options
-   * kept to the allowed values, lengths capped, unknown bank refs dropped, and an answer naming a
-   * technology that appears in none of the sources is marked low confidence.
+   * @param preference the profile's answer language: "en", "tr", or null to follow the question
    */
-  static List<Answer> sanitize(
-      AnswerDrafts drafts,
-      List<Question> questions,
+  static String languageFor(String question, String preference) {
+    if ("tr".equals(preference)) return "Turkish";
+    if ("en".equals(preference)) return "English";
+    String q = question == null ? "" : question;
+    return TR_LETTERS.matcher(q).find() || TR_WORDS.matcher(q).find() ? "Turkish" : "English";
+  }
+
+  /** An English answer full of Turkish letters went the wrong way. */
+  static boolean wrongLanguage(String answer, String language) {
+    if (answer == null || !"English".equals(language)) return false;
+    Matcher m = TR_LETTERS.matcher(answer);
+    int n = 0;
+    while (m.find()) n++;
+    return n >= 3;
+  }
+
+  static String constraintFor(Question q) {
+    if (q.options() != null && !q.options().isEmpty()) {
+      return "Choose exactly one of these options and copy it verbatim: "
+          + String.join(
+              " | ",
+              q.options().stream().filter(Objects::nonNull).map(AutofillService::oneLine).toList());
+    }
+    if (q.maxLength() != null && q.maxLength() < 200) {
+      return "At most " + q.maxLength() + " characters.";
+    }
+    boolean longField = "textarea".equals(q.type());
+    String length = longField ? "Two to four sentences." : "One short line.";
+    return q.maxLength() == null ? length : length + " At most " + q.maxLength() + " characters.";
+  }
+
+  /**
+   * Never trust model output blindly: options kept to the allowed values, lengths capped, unknown
+   * bank refs dropped. An answer naming a technology or a number found in no source is marked low
+   * confidence, and a short factual answer with a made-up number is removed.
+   */
+  static Answer clean(
+      Question q,
+      OneAnswer raw,
       Map<String, UUID> refs,
       Set<String> knownKeywords,
+      String sources,
       Function<String, Set<String>> extractKeywords) {
-    Map<String, AnswerDrafts.Draft> byId = new HashMap<>();
-    if (drafts != null && drafts.answers() != null) {
-      for (var d : drafts.answers()) {
-        if (d != null && d.id() != null) byId.putIfAbsent(d.id().strip(), d);
-      }
-    }
-    List<Answer> out = new ArrayList<>();
-    for (Question q : questions) {
-      var d = byId.get(q.id());
-      String text = d == null || d.answer() == null ? "" : d.answer().strip();
-      String confidence = d == null ? "low" : normalizeConfidence(d.confidence());
+    String text = raw == null || raw.answer() == null ? "" : raw.answer().strip();
+    String confidence = raw == null ? "low" : normalizeConfidence(raw.confidence());
 
-      if (q.options() != null && !q.options().isEmpty()) {
-        text = matchOption(text, q.options());
-      } else {
-        text = clip(text, q.maxLength() != null ? q.maxLength() : DEFAULT_MAX_LENGTH);
-        if (!text.isEmpty()) {
-          Set<String> unsupported = new HashSet<>(extractKeywords.apply(text));
-          unsupported.removeAll(knownKeywords);
-          if (!unsupported.isEmpty()) confidence = "low";
+    if (q.options() != null && !q.options().isEmpty()) {
+      text = matchOption(text, q.options());
+    } else {
+      text = clip(text, q.maxLength() != null ? q.maxLength() : DEFAULT_MAX_LENGTH);
+      if (!text.isEmpty()) {
+        Set<String> unsupported = new HashSet<>(extractKeywords.apply(text));
+        unsupported.removeAll(knownKeywords);
+        if (!unsupported.isEmpty()) confidence = "low";
+        if (hasUnknownNumber(text, sources + "\n" + q.label())) {
+          if (text.length() <= FACT_LENGTH) text = "";
+          else confidence = "low";
         }
       }
-      if (text.isEmpty()) confidence = "low";
-
-      List<UUID> used =
-          d == null || d.usedBankRefs() == null
-              ? List.of()
-              : d.usedBankRefs().stream()
-                  .filter(Objects::nonNull)
-                  .map(r -> refs.get(r.strip().toUpperCase(Locale.ROOT)))
-                  .filter(Objects::nonNull)
-                  .distinct()
-                  .toList();
-      out.add(new Answer(q.id(), text, confidence, used));
     }
-    return out;
+    if (text.isEmpty()) confidence = "low";
+
+    List<UUID> used =
+        raw == null || raw.usedBankRefs() == null
+            ? List.of()
+            : raw.usedBankRefs().stream()
+                .filter(Objects::nonNull)
+                .map(r -> refs.get(r.strip().toUpperCase(Locale.ROOT)))
+                .filter(Objects::nonNull)
+                .distinct()
+                .toList();
+    return new Answer(q.id(), text, confidence, used);
+  }
+
+  static boolean hasUnknownNumber(String text, String sources) {
+    Set<String> known = new HashSet<>();
+    Matcher s = NUMBER.matcher(sources);
+    while (s.find()) known.add(s.group());
+    Matcher m = NUMBER.matcher(text);
+    while (m.find()) {
+      if (!known.contains(m.group())) return true;
+    }
+    return false;
+  }
+
+  private static Answer empty(Question q) {
+    return new Answer(q.id(), "", "low", List.of());
   }
 
   /** The allowed option the model picked, compared loosely; empty when it picked none. */
@@ -223,28 +342,6 @@ public class AutofillService {
     Map<String, Object> map = json.convertValue(profile, MAP);
     map.values().removeIf(v -> v == null || (v instanceof List<?> l && l.isEmpty()));
     return map.isEmpty() ? "" : json.writeValueAsString(map);
-  }
-
-  static String formatQuestions(List<Question> questions) {
-    StringBuilder sb = new StringBuilder();
-    for (Question q : questions) {
-      sb.append("- id: ").append(oneLine(q.id())).append('\n');
-      sb.append("  type: ").append(q.type() == null ? "text" : oneLine(q.type())).append('\n');
-      if (q.maxLength() != null) sb.append("  maxLength: ").append(q.maxLength()).append('\n');
-      if (q.options() != null && !q.options().isEmpty()) {
-        sb.append("  options: ");
-        sb.append(
-            String.join(
-                " | ",
-                q.options().stream()
-                    .filter(Objects::nonNull)
-                    .map(AutofillService::oneLine)
-                    .toList()));
-        sb.append('\n');
-      }
-      sb.append("  question: ").append(oneLine(q.label())).append('\n');
-    }
-    return sb.toString().strip();
   }
 
   private static String oneLine(String s) {

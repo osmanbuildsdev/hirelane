@@ -38,7 +38,8 @@ class ProfileDataTest {
         "Done",
         "x".repeat(4000),
         exp,
-        List.of(new Education("ITU", "BSc", "Computer Engineering", "2014", "2018")));
+        List.of(new Education("ITU", "BSc", "Computer Engineering", "2014", "2018")),
+        "de");
   }
 
   @Test
@@ -50,6 +51,7 @@ class ProfileDataTest {
     assertThat(p.summary()).hasSize(3000);
     assertThat(p.experience()).hasSize(1);
     assertThat(p.experience().getFirst().company()).isEqualTo("Acme");
+    assertThat(p.answerLanguage()).as("only en or tr are kept").isNull();
   }
 
   @Test

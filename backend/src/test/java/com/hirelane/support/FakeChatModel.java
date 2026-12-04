@@ -19,11 +19,20 @@ public class FakeChatModel implements ChatModel {
       """;
   public volatile String lastPrompt;
 
+  /** When set, picks the reply from the prompt; for features that call the model per item. */
+  public volatile java.util.function.Function<String, String> replyFor;
+
+  /** Every prompt since the last reset, in order. */
+  public final java.util.List<String> prompts =
+      java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+
   @Override
   public ChatResponse call(Prompt prompt) {
     calls.incrementAndGet();
     lastPrompt = prompt.getContents();
-    if (reply == null) throw new IllegalStateException("model down");
-    return new ChatResponse(List.of(new Generation(new AssistantMessage(reply))));
+    prompts.add(lastPrompt);
+    String text = replyFor != null ? replyFor.apply(lastPrompt) : reply;
+    if (text == null) throw new IllegalStateException("model down");
+    return new ChatResponse(List.of(new Generation(new AssistantMessage(text))));
   }
 }

@@ -29,6 +29,8 @@ export type Profile = {
   summary: string | null
   experience: Experience[]
   education: Education[]
+  /** 'en' or 'tr' forces the language of AI answers; null follows each question. */
+  answerLanguage: 'en' | 'tr' | null
 }
 
 export type BankAnswer = { id: string; question: string; answer: string; createdAt: string; updatedAt: string }

@@ -23,6 +23,8 @@ export type Profile = {
   summary: string | null
   experience: unknown[]
   education: unknown[]
+  /** 'en' or 'tr' forces the language of AI answers; null follows each question. */
+  answerLanguage: 'en' | 'tr' | null
 }
 
 export type FieldKind = 'text' | 'email' | 'tel' | 'url' | 'number' | 'date' | 'textarea' | 'select' | 'radio' | 'file'

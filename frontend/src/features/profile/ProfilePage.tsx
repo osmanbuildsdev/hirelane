@@ -161,6 +161,18 @@ function ProfileForm({ initial }: { initial: Profile }) {
           {text('workAuthorization', t('profile.workAuth'), { placeholder: t('profile.workAuthPlaceholder') })}
           {text('militaryStatus', t('profile.military'), { placeholder: t('profile.militaryPlaceholder') })}
         </div>
+        <Field id="p-language" label={t('profile.answerLanguage')} hint={<span className="text-xs text-muted">{t('profile.answerLanguageHint')}</span>}>
+          <Select
+            id="p-language"
+            className="sm:max-w-xs"
+            value={p.answerLanguage ?? ''}
+            onChange={(e) => setP({ ...p, answerLanguage: e.target.value === '' ? null : (e.target.value as 'en' | 'tr') })}
+          >
+            <option value="">{t('profile.languageAuto')}</option>
+            <option value="en">English</option>
+            <option value="tr">Türkçe</option>
+          </Select>
+        </Field>
         <Field id="p-summary" label={t('profile.summary')}>
           <Textarea
             id="p-summary"

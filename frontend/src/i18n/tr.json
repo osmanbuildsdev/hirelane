@@ -329,6 +329,9 @@
       "hardestProject": "Üzerinde çalıştığın en zor proje neydi?",
       "whyLeaving": "Neden yeni bir iş arıyorsun?",
       "strengths": "Güçlü yönlerin neler?"
-    }
+    },
+    "answerLanguage": "AI cevaplarının dili",
+    "answerLanguageHint": "Çalışma izni ve \"nereden duydun\" soruları her zaman sana bırakılır.",
+    "languageAuto": "Sorunun diliyle aynı"
   }
 }
