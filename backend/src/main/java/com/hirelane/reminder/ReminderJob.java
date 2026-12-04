@@ -1,6 +1,8 @@
 package com.hirelane.reminder;
 
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +19,8 @@ class ReminderJob {
     this.reminders = reminders;
   }
 
+  /** Also once at startup, so a restarted server does not wait up to an hour for reminders. */
+  @EventListener(ApplicationReadyEvent.class)
   @Scheduled(cron = "${hirelane.reminders.cron}")
   @SchedulerLock(name = "followUpReminders", lockAtMostFor = "10m", lockAtLeastFor = "1m")
   void run() {
