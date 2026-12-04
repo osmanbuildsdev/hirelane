@@ -29,9 +29,13 @@ Submit early: review can take several days.
 
 ## Permission justifications
 
-- `activeTab`: read the posting on the current tab when the user clicks the extension.
+- `activeTab`: read the posting on the current tab when the user clicks the extension, and fill
+  the application form on that tab when the user clicks "Fill this form".
 - `scripting`: run the reader script in that tab at that moment.
 - `storage`: keep the server address and session.
 - No host permissions: the Hirelane server allows the extension through CORS.
-- **Single purpose:** save job postings to the user's Hirelane server.
+- Background service worker: finishes filling a form after the popup closes (writing answers can
+  take a while with a local model). It runs only in response to the user's click.
+- **Single purpose:** track job applications with the user's Hirelane server: save postings and
+  fill application forms from the user's own profile there.
 - **Data use:** no data is sold or transferred to third parties; no remote code.
