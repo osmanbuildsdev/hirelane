@@ -56,6 +56,39 @@ class CaptureIT {
         .satisfies(e -> assertThat(e).containsEntry("type", "CREATED"));
   }
 
+  /** Regression: the extension popup sends an Origin header that the CORS filter must accept. */
+  @Test
+  void acceptsRequestsFromTheBrowserExtension() {
+    var http =
+        org.springframework.web.client.RestClient.builder()
+            .baseUrl("http://localhost:" + port + "/api/v1")
+            .defaultStatusHandler(s -> true, (req, res) -> {})
+            .build();
+    ApiClient.newUser(port); // make sure registration works
+    var res =
+        http.post()
+            .uri("/auth/login")
+            .header("Origin", "chrome-extension://abcdefghijklmnopabcdefghijklmnop")
+            .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+            .body(Map.of("email", "nobody@example.com", "password", "wrong-password"))
+            .retrieve()
+            .toBodilessEntity();
+    // 401 from the login itself, not 403 from the CORS filter
+    assertThat(res.getStatusCode().value()).isEqualTo(401);
+    assertThat(res.getHeaders().getAccessControlAllowOrigin())
+        .isEqualTo("chrome-extension://abcdefghijklmnopabcdefghijklmnop");
+
+    var evil =
+        http.post()
+            .uri("/auth/login")
+            .header("Origin", "https://evil.example")
+            .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+            .body(Map.of("email", "a@b.c", "password", "x"))
+            .retrieve()
+            .toBodilessEntity();
+    assertThat(evil.getStatusCode().value()).isEqualTo(403);
+  }
+
   @Test
   void requiresLoginAndValidInput() {
     assertThat(
