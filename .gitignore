@@ -1,0 +1,30 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Backend
+backend/build/
+backend/.gradle/
+backend/bin/
+backend/out/
+
+# Frontend / extension
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.local
+
+# Runtime data
+data/
+uploads/
+*.log
