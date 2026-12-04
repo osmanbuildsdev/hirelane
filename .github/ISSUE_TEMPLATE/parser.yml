@@ -1,0 +1,31 @@
+name: New job site parser
+description: The browser extension misses fields on a job site
+labels: [parser, extension, good first issue]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      placeholder: https://www.example-jobs.com
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: Example job posting URL
+      description: A public posting, so a contributor can look at the markup.
+    validations:
+      required: true
+  - type: checkboxes
+    id: missing
+    attributes:
+      label: What does the extension get wrong?
+      options:
+        - label: Role title
+        - label: Company
+        - label: Location
+        - label: Description
+        - label: Link (tracking parameters, wrong page)
+  - type: markdown
+    attributes:
+      value: See "Add a job site parser" in CONTRIBUTING.md. It usually takes under an hour.
