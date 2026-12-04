@@ -1,0 +1,74 @@
+# Hirelane in one command:
+#   cp .env.example .env   (set POSTGRES_PASSWORD and HIRELANE_JWT_SECRET)
+#   docker compose up -d                 → http://localhost:3000
+#   docker compose --profile ai up -d    → with a local Ollama model
+name: hirelane
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hirelane}
+      POSTGRES_USER: ${POSTGRES_USER:-hirelane}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    image: ghcr.io/osmanbuildsdev/hirelane-backend:${HIRELANE_VERSION:-latest}
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HIRELANE_DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-hirelane}
+      HIRELANE_DB_USER: ${POSTGRES_USER:-hirelane}
+      HIRELANE_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      HIRELANE_JWT_SECRET: ${HIRELANE_JWT_SECRET:?Set HIRELANE_JWT_SECRET in .env (openssl rand -base64 48)}
+      HIRELANE_AI_PROVIDER: ${HIRELANE_AI_PROVIDER:-none}
+      HIRELANE_AI_MODEL: ${HIRELANE_AI_MODEL:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      HIRELANE_DEMO: ${HIRELANE_DEMO:-false}
+    volumes:
+      - uploads:/data/uploads
+
+  frontend:
+    image: ghcr.io/osmanbuildsdev/hirelane-frontend:${HIRELANE_VERSION:-latest}
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HIRELANE_PORT:-3000}:8080"
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+
+  # Downloads the model once, then exits.
+  ollama-pull:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "sleep 3 && ollama pull ${HIRELANE_AI_MODEL:-llama3.1:8b}"]
+    restart: "no"
+
+volumes:
+  pgdata:
+  uploads:
+  ollama:
