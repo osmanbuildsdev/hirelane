@@ -74,6 +74,7 @@ springdoc:
 hirelane:
   cors:
     allowed-origins: ${HIRELANE_CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+    allowed-origin-patterns: ${HIRELANE_EXTENSION_ORIGINS:chrome-extension://*}
   security:
     jwt:
       # At least 32 bytes. Generate one with: openssl rand -base64 48

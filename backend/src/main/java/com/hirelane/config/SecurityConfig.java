@@ -71,8 +71,12 @@ public class SecurityConfig {
   @Bean
   CorsConfigurationSource corsConfigurationSource(CorsProperties props) {
     CorsConfiguration cfg = new CorsConfiguration();
-    // chrome-extension://<id> origins are added here once the extension id is known.
     cfg.setAllowedOrigins(props.allowedOrigins());
+    // The extension popup sends Origin: chrome-extension://<id>; without this the CORS filter
+    // rejects its requests with 403 even though the extension holds host permission.
+    if (props.allowedOriginPatterns() != null)
+      cfg.setAllowedOriginPatterns(props.allowedOriginPatterns());
+    cfg.setAllowCredentials(false);
     cfg.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"));
     cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept-Language"));
     cfg.setMaxAge(3600L);
