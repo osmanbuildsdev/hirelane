@@ -329,6 +329,9 @@
       "hardestProject": "What is the hardest project you worked on?",
       "whyLeaving": "Why are you looking for a new role?",
       "strengths": "What are your strengths?"
-    }
+    },
+    "answerLanguage": "Language of AI answers",
+    "answerLanguageHint": "Legal and \"how did you hear\" questions are always left to you.",
+    "languageAuto": "Same as the question"
   }
 }

@@ -70,14 +70,19 @@ class AutofillFlowIT {
                     Map.of("question", "Why this company?", "answer", "I like product teams."))
                 .body()
                 .get("id");
-    model.reply =
-        """
-        {"answers": [
-          {"id": "why", "answer": "Acme builds payments with Kafka, which I use daily.",
-           "confidence": "high", "usedBankRefs": ["B1"]},
-          {"id": "relocate", "answer": "yes", "confidence": "high", "usedBankRefs": []}
-        ]}
-        """;
+    model.reply = null;
+    model.prompts.clear();
+    // One call per question: answer by what the prompt asks.
+    model.replyFor =
+        prompt ->
+            prompt.contains("QUESTION: Are you willing to relocate?")
+                ? """
+                {"answer": "yes", "confidence": "high", "usedBankRefs": []}
+                """
+                : """
+                {"answer": "Acme builds payments with Kafka, which I use daily.",
+                 "confidence": "high", "usedBankRefs": ["B1"]}
+                """;
   }
 
   @Test
@@ -108,10 +113,50 @@ class AutofillFlowIT {
         .containsEntry("usedAnswerIds", List.of(bankId));
     assertThat(answers.get(1)).containsEntry("answer", "Yes");
 
-    // the saved posting is used, and contact details never reach the model
-    assertThat(model.lastPrompt)
+    // one call per question; the saved posting is used; contact details never reach the model
+    assertThat(model.prompts).hasSize(2);
+    assertThat(model.prompts.getFirst())
         .contains("We process payments", "I like product teams.", "Istanbul", "[B1]")
+        .contains("QUESTION: Why do you want to work at Acme?", "WRITE THE ANSWER IN: English")
         .doesNotContain("ignored", "ada@example.com", "555 123", "\"Ada\"");
+  }
+
+  @Test
+  void leavesSourceAndLegalQuestionsToTheUserWithoutAskingTheModel() {
+    var res =
+        api.post(
+            "/autofill/answers",
+            Map.of(
+                "job",
+                Map.of("companyName", "Acme", "description", "Payments team, Kafka."),
+                "questions",
+                List.of(
+                    Map.of("id", "hear", "label", "How did you hear about Acme?"),
+                    Map.of(
+                        "id",
+                        "auth",
+                        "label",
+                        "Are you legally authorized to work in the United States without sponsorship?",
+                        "type",
+                        "radio",
+                        "options",
+                        List.of("Yes", "No")))));
+    assertThat(res.status()).isEqualTo(200);
+    @SuppressWarnings("unchecked")
+    var answers = (List<Map<String, Object>>) res.body().get("answers");
+    assertThat(answers).allSatisfy(a -> assertThat(a).containsEntry("answer", ""));
+    assertThat(model.prompts).isEmpty();
+  }
+
+  @Test
+  void answersInTheLanguageTheProfileAsksFor() {
+    api.put("/profile", Map.of("city", "Istanbul", "answerLanguage", "tr"));
+    api.post(
+        "/autofill/answers",
+        Map.of(
+            "questions", List.of(Map.of("id", "why", "label", "Why do you want to work here?"))));
+    assertThat(model.lastPrompt).contains("WRITE THE ANSWER IN: Turkish");
+    assertThat(api.put("/profile", Map.of("answerLanguage", "de")).status()).isEqualTo(400);
   }
 
   @Test
@@ -157,6 +202,7 @@ class AutofillFlowIT {
 
   @Test
   void importsAProfileDraftFromTheResume() {
+    model.replyFor = null;
     model.reply =
         """
         {"firstName": " Ada ", "currentTitle": "Java developer", "yearsOfExperience": 99,

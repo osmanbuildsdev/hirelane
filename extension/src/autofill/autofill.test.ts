@@ -28,6 +28,7 @@ const profile: Profile = {
   summary: null,
   experience: [],
   education: [],
+  answerLanguage: null,
 }
 
 const page = (html: string) => {
@@ -76,7 +77,8 @@ describe('planField', () => {
     expect(planField(field({ label: 'Why do you want to work at Acme?', kind: 'textarea' }), profile)).toEqual({ action: 'ai' })
     expect(planField(field({ label: 'Cover letter', kind: 'textarea' }), profile)).toEqual({ action: 'ai' })
     expect(planField(field({ label: 'What is your expected salary?' }), profile)).toEqual({ action: 'ai' })
-    expect(planField(field({ label: 'Do you need visa sponsorship?', options: ['Yes', 'No'] }), profile)).toEqual({ action: 'ai' })
+    expect(planField(field({ label: 'In 2-3 sentences, describe a specific project from your resume.', kind: 'textarea' }), profile)).toEqual({ action: 'ai' })
+    expect(planField(field({ label: "Anything else you'd like us to know?", kind: 'textarea' }), profile)).toEqual({ action: 'ai' })
   })
 
   it('maps yes/no profile answers onto the offered choices', () => {
@@ -90,6 +92,17 @@ describe('planField', () => {
     expect(planField(field({ label: 'KVKK aydınlatma metni', options: ['Okudum'] }), profile).action).toBe('skip')
     // ...but ordinary words that merely look similar are fine
     expect(planField(field({ label: 'Dinamik bir ekipte neden çalışmak istiyorsunuz?', kind: 'textarea' }), profile)).toEqual({ action: 'ai' })
+  })
+
+  it('leaves source and legal questions to the user', () => {
+    const personal = { action: 'skip', reason: 'personal' }
+    expect(planField(field({ label: 'How did you hear about Realm?' }), profile)).toEqual(personal)
+    expect(planField(field({ label: 'Bu ilanı nereden duydunuz?' }), profile)).toEqual(personal)
+    expect(planField(field({ label: 'Are you legally authorized to work in United States without sponsorship?', kind: 'radio', options: ['Yes', 'No'] }), profile)).toEqual(personal)
+    expect(planField(field({ label: 'Do you now or in the future require sponsorship for employment visa status?', kind: 'radio', options: ['No', 'Yes'] }), profile)).toEqual(personal)
+    expect(planField(field({ label: 'Çalışma izniniz var mı?', options: ['Evet', 'Hayır'] }), profile)).toEqual(personal)
+    expect(planField(field({ label: 'Do you hold a valid visa?', options: ['Yes', 'No'] }), profile)).toEqual(personal)
+    expect(planField(field({ label: 'Vize durumunuz nedir?' }), profile)).toEqual(personal)
   })
 
   it('leaves filled fields and unknown ones alone', () => {

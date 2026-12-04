@@ -3,6 +3,7 @@ package com.hirelane.profile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Objects;
@@ -10,6 +11,9 @@ import java.util.Objects;
 /**
  * Everything the browser extension fills application forms with. Stored as one JSON document per
  * user, so adding a field needs no migration. All fields are optional.
+ *
+ * <p>{@code answerLanguage} is a setting, not a detail: "en" or "tr" makes AI answers use that
+ * language; null follows the language of each question.
  */
 public record ProfileData(
     @Size(max = 100) String firstName,
@@ -34,7 +38,8 @@ public record ProfileData(
     @Size(max = 100) String militaryStatus,
     @Size(max = 3000) String summary,
     @Valid @Size(max = 20) List<Experience> experience,
-    @Valid @Size(max = 10) List<Education> education) {
+    @Valid @Size(max = 10) List<Education> education,
+    @Pattern(regexp = "en|tr", message = "must be 'en' or 'tr'") String answerLanguage) {
 
   public record Experience(
       @Size(max = 200) String company,
@@ -53,7 +58,7 @@ public record ProfileData(
   public static ProfileData empty() {
     return new ProfileData(
         null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-        null, null, null, null, null, null, List.of(), List.of());
+        null, null, null, null, null, null, List.of(), List.of(), null);
   }
 
   /**
@@ -110,7 +115,8 @@ public record ProfileData(
                         s(e.end(), 20)))
                 .filter(e -> e.school() != null)
                 .limit(10)
-                .toList());
+                .toList(),
+        "en".equals(answerLanguage) || "tr".equals(answerLanguage) ? answerLanguage : null);
   }
 
   /**

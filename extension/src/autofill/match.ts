@@ -9,7 +9,7 @@ export type Plan =
   | { action: 'profile'; value: string }
   | { action: 'resume' }
   | { action: 'ai' }
-  | { action: 'skip'; reason: 'filled' | 'sensitive' | 'unknown' | 'empty' }
+  | { action: 'skip'; reason: 'filled' | 'sensitive' | 'personal' | 'unknown' | 'empty' }
 
 /** Lowercase, Turkish dotted/dotless i folded, accents removed: "Doğum Tarihi" → "dogum tarihi". */
 export function norm(s: string): string {
@@ -30,6 +30,14 @@ export function norm(s: string): string {
  */
 const SENSITIVE =
   /\b(gender|sex|cinsiyet\w*|race|racial|ethnic\w*|etnik\w*|veteran|disab\w*|engelli\w*|engel durumu\w*|pronoun\w*|hispanic|latino|sexual orientation|religio\w*|dini|dininiz|inanc\w*|consent|i agree|kvkk|gdpr|privacy|gizlilik|terms (and|&) conditions|terms of (service|use)|onayliyorum|acik riza)\b/
+
+/**
+ * Questions only the user can answer truthfully: how they heard about the job, and legal
+ * statements about work authorization, visas and sponsorship. Neither the profile nor the AI
+ * answers them. Matched on normalized text (no accents).
+ */
+const PERSONAL =
+  /hear(d)? about|how did you (find|learn|come across)|who referred|referr(al|ed)|nereden (duy|ogren)|nasil (duy|ogren)|referans|authori[sz]ed to work|work authori[sz]ation|sponsor|\bvisas?\b|work permit|right to work|calisma izni|\bvize/
 
 type Key =
   | 'fullName'
@@ -157,6 +165,7 @@ export function planField(field: FormField, profile: Profile): Plan {
   if (field.filled) return { action: 'skip', reason: 'filled' }
   const text = norm(`${field.label} ${field.hints}`)
   if (SENSITIVE.test(text)) return { action: 'skip', reason: 'sensitive' }
+  if (PERSONAL.test(norm(field.label))) return { action: 'skip', reason: 'personal' }
 
   if (field.kind === 'file') {
     if (/resume|\bcv\b|ozgecmis|curriculum/.test(text) && !/cover/.test(text)) return { action: 'resume' }
