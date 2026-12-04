@@ -53,14 +53,21 @@ async function problem(res: Response): Promise<ApiError> {
   }
 }
 
+const LAST = 'hirelane.last'
+
+/** Server and email from the last sign-in, to prefill the form. */
+export async function lastLogin(): Promise<{ server: string; email: string } | null> {
+  const data = await chrome.storage.local.get(LAST)
+  return (data[LAST] as { server: string; email: string } | undefined) ?? null
+}
+
 /**
- * Asks for access to this one server, then signs in. Must run inside a click handler:
- * Chrome only shows the permission prompt for a user gesture.
+ * Signs in. No host permission is needed: the API allows the extension origin through CORS.
+ * (Requesting one opened a prompt that closed the popup mid sign-in.)
  */
 export async function signIn(serverInput: string, email: string, password: string): Promise<Session> {
   const server = normalizeServer(serverInput)
-  const granted = await chrome.permissions.request({ origins: [`${server}/*`] })
-  if (!granted) throw new ApiError(0, 'permission')
+  await chrome.storage.local.set({ [LAST]: { server, email } })
   const res = await fetch(`${server}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

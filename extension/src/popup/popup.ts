@@ -1,5 +1,5 @@
 import type { CapturedJob } from '../content/types'
-import { ApiError, capture, clearSession, loadSession, signIn } from './api'
+import { ApiError, capture, clearSession, lastLogin, loadSession, signIn } from './api'
 import { t } from './i18n'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -75,8 +75,7 @@ loginForm.addEventListener('submit', async (e) => {
     signOut.hidden = false
     await startCapture()
   } catch (err) {
-    if (err instanceof ApiError && err.message === 'permission') say(t('permission'))
-    else if (err instanceof ApiError) say(err.message)
+    if (err instanceof ApiError) say(err.message)
     else say(t('unreachable'))
   } finally {
     button.disabled = false
@@ -128,7 +127,10 @@ void (async () => {
     signOut.hidden = false
     await startCapture()
   } else {
-    field('server').value = 'localhost:3000'
+    const last = await lastLogin()
+    field('server').value = last?.server.replace(/^https?:\/\//, '') ?? 'localhost:3000'
+    field('email').value = last?.email ?? ''
     show('login')
+    ;(last ? field('password') : field('server')).focus()
   }
 })()

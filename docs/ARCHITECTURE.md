@@ -49,6 +49,7 @@ colour, no gradients, borders over shadows) are tokens in `frontend/src/index.cs
 
 ## Extension
 
-Manifest V3 with `activeTab`, `scripting` and `storage`. The server origin is an optional host
-permission, requested at sign-in. The content script runs only when the user opens the popup:
+Manifest V3 with only `activeTab`, `scripting` and `storage`, no host permissions. The API (and the
+Vite dev server) accept the `chrome-extension://` origin through CORS; requesting a host permission
+from the popup was removed because the prompt closes the popup mid sign-in. The content script runs only when the user opens the popup:
 JSON-LD first, then a site parser, then page metadata.
