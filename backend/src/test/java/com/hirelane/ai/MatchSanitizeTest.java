@@ -1,0 +1,40 @@
+package com.hirelane.ai;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.hirelane.ai.dto.MatchResponse;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import org.junit.jupiter.api.Test;
+
+class MatchSanitizeTest {
+
+  @Test
+  void clampsScoreDedupesAndCaps() {
+    var raw =
+        new MatchResponse(
+            140,
+            List.of("Java", "java", " Spring ", ""),
+            null,
+            List.of("one", "two", "three", "four"));
+    var clean = MatchService.sanitize(raw, Set.of(), Set.of());
+    assertThat(clean.score()).isEqualTo(100);
+    assertThat(clean.matchedKeywords()).containsExactly("Java", "Spring");
+    assertThat(clean.missingKeywords()).isEmpty();
+    assertThat(clean.suggestions()).hasSize(3);
+  }
+
+  @Test
+  void fallsBackToParserWhenModelListsAreEmpty() {
+    var posting = new LinkedHashSet<>(Arrays.asList("Java", "Kafka", "Docker"));
+    var resume = Set.of("Java", "Docker");
+    var clean =
+        MatchService.sanitize(new MatchResponse(-5, List.of(), List.of(), null), posting, resume);
+    assertThat(clean.score()).isZero();
+    assertThat(clean.matchedKeywords()).containsExactly("Java", "Docker");
+    assertThat(clean.missingKeywords()).containsExactly("Kafka");
+    assertThat(clean.suggestions()).isEmpty();
+  }
+}
