@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hirelane</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="logo" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 2.5v11M11 2.5v11" /><path d="M8 3.5v1.5M8 7.25v1.5M8 11v1.5" /></svg>
+      </span>
+      <strong>Hirelane</strong>
+      <span class="spacer"></span>
+      <button id="sign-out" type="button" class="link" hidden data-i18n="signOut"></button>
+    </header>
+
+    <p id="message" role="status" class="message" hidden></p>
+
+    <form id="login" hidden novalidate>
+      <label for="server" data-i18n="server"></label>
+      <input id="server" type="text" autocomplete="url" required />
+      <p class="hint" data-i18n="serverHint"></p>
+      <label for="email" data-i18n="email"></label>
+      <input id="email" type="email" autocomplete="email" required />
+      <label for="password" data-i18n="password"></label>
+      <input id="password" type="password" autocomplete="current-password" required />
+      <button type="submit" class="primary" data-i18n="signIn"></button>
+    </form>
+
+    <p id="reading" class="hint" hidden data-i18n="reading"></p>
+
+    <form id="capture" hidden novalidate>
+      <label for="title" data-i18n="title"></label>
+      <input id="title" maxlength="200" required />
+      <label for="company" data-i18n="company"></label>
+      <input id="company" maxlength="200" required />
+      <label for="location" data-i18n="location"></label>
+      <input id="location" maxlength="200" />
+      <label for="url" data-i18n="link"></label>
+      <input id="url" type="url" required />
+      <p class="hint"><span data-i18n="description"></span>: <span id="description-size"></span></p>
+      <button id="save" type="submit" class="primary" data-i18n="save"></button>
+    </form>
+
+    <div id="done" hidden>
+      <a id="open" class="primary button" target="_blank" rel="noopener" data-i18n="open"></a>
+    </div>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
