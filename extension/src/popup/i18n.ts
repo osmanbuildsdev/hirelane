@@ -1,0 +1,58 @@
+const en = {
+  server: 'Hirelane server',
+  serverHint: 'The address you open Hirelane at, e.g. localhost:3000',
+  email: 'Email',
+  password: 'Password',
+  signIn: 'Sign in',
+  signOut: 'Sign out',
+  permission: 'Hirelane needs permission to reach that server.',
+  unreachable: "Can't reach that server. Check the address and that Hirelane is running.",
+  reading: 'Reading this page…',
+  cantRead: "This page can't be read. Open a job posting and try again.",
+  title: 'Role',
+  company: 'Company',
+  location: 'Location',
+  link: 'Link',
+  description: 'Description',
+  chars: '{n} characters',
+  none: 'none found',
+  save: 'Save to Hirelane',
+  saving: 'Saving…',
+  saved: 'Saved to your board.',
+  already: 'Already on your board.',
+  open: 'Open in Hirelane',
+  required: 'Role and company are required.',
+  signedOut: 'Your session ended. Sign in again.',
+}
+const tr: typeof en = {
+  server: 'Hirelane sunucusu',
+  serverHint: "Hirelane'i açtığın adres, örn. localhost:3000",
+  email: 'E-posta',
+  password: 'Şifre',
+  signIn: 'Giriş yap',
+  signOut: 'Çıkış yap',
+  permission: "Hirelane'in o sunucuya erişmek için izne ihtiyacı var.",
+  unreachable: "Sunucuya ulaşılamıyor. Adresi ve Hirelane'in çalıştığını kontrol et.",
+  reading: 'Sayfa okunuyor…',
+  cantRead: 'Bu sayfa okunamıyor. Bir iş ilanı açıp tekrar dene.',
+  title: 'Pozisyon',
+  company: 'Şirket',
+  location: 'Konum',
+  link: 'Link',
+  description: 'Açıklama',
+  chars: '{n} karakter',
+  none: 'bulunamadı',
+  save: "Hirelane'e kaydet",
+  saving: 'Kaydediliyor…',
+  saved: 'Panona kaydedildi.',
+  already: 'Zaten panonda.',
+  open: "Hirelane'de aç",
+  required: 'Pozisyon ve şirket zorunlu.',
+  signedOut: 'Oturumun sona erdi. Tekrar giriş yap.',
+}
+
+const dict = chrome.i18n.getUILanguage().startsWith('tr') ? tr : en
+
+export function t(key: keyof typeof en, vars: Record<string, string | number> = {}) {
+  return dict[key].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''))
+}

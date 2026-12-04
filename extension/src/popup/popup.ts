@@ -1,0 +1,134 @@
+import type { CapturedJob } from '../content/types'
+import { ApiError, capture, clearSession, loadSession, signIn } from './api'
+import { t } from './i18n'
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+const loginForm = $<HTMLFormElement>('login')
+const captureForm = $<HTMLFormElement>('capture')
+const message = $<HTMLParagraphElement>('message')
+const reading = $<HTMLParagraphElement>('reading')
+const done = $<HTMLDivElement>('done')
+const signOut = $<HTMLButtonElement>('sign-out')
+const saveButton = $<HTMLButtonElement>('save')
+const field = (id: string) => $<HTMLInputElement>(id)
+
+let captured: CapturedJob | null = null
+
+document.documentElement.lang = chrome.i18n.getUILanguage().startsWith('tr') ? 'tr' : 'en'
+document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+  el.textContent = t(el.dataset.i18n as Parameters<typeof t>[0])
+})
+
+function show(view: 'login' | 'reading' | 'capture' | 'done' | 'none') {
+  loginForm.hidden = view !== 'login'
+  reading.hidden = view !== 'reading'
+  captureForm.hidden = view !== 'capture'
+  done.hidden = view !== 'done'
+}
+
+function say(text: string | null, ok = false) {
+  message.hidden = !text
+  message.textContent = text ?? ''
+  message.classList.toggle('ok', ok)
+}
+
+/** Reads the active tab with the content script. activeTab grants this for the current tab only. */
+async function readActiveTab(): Promise<CapturedJob> {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+  if (!tab?.id || !tab.url || !/^https?:/.test(tab.url)) throw new Error('unreadable')
+  const target = { tabId: tab.id }
+  await chrome.scripting.executeScript({ target, files: ['content.js'] })
+  const [result] = await chrome.scripting.executeScript({ target, func: () => window.__hirelaneCapture })
+  const value = result?.result as CapturedJob | { error: string } | undefined
+  if (!value || 'error' in value) throw new Error('unreadable')
+  return value
+}
+
+async function startCapture() {
+  show('reading')
+  try {
+    captured = await readActiveTab()
+  } catch {
+    show('none')
+    say(t('cantRead'))
+    return
+  }
+  field('title').value = captured.title
+  field('company').value = captured.companyName
+  field('location').value = captured.location
+  field('url').value = captured.url
+  $('description-size').textContent = captured.description
+    ? t('chars', { n: captured.description.length.toLocaleString() })
+    : t('none')
+  show('capture')
+  ;(captured.title ? field('company') : field('title')).focus()
+}
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  say(null)
+  const button = loginForm.querySelector('button')!
+  button.disabled = true
+  try {
+    await signIn(field('server').value, field('email').value.trim(), field('password').value)
+    field('password').value = ''
+    signOut.hidden = false
+    await startCapture()
+  } catch (err) {
+    if (err instanceof ApiError && err.message === 'permission') say(t('permission'))
+    else if (err instanceof ApiError) say(err.message)
+    else say(t('unreachable'))
+  } finally {
+    button.disabled = false
+  }
+})
+
+captureForm.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  if (!captured) return
+  const job: CapturedJob = {
+    ...captured,
+    title: field('title').value.trim(),
+    companyName: field('company').value.trim(),
+    location: field('location').value.trim(),
+    url: field('url').value.trim(),
+  }
+  if (!job.title || !job.companyName) return say(t('required'))
+  say(null)
+  saveButton.disabled = true
+  saveButton.textContent = t('saving')
+  try {
+    const result = await capture(job)
+    const session = await loadSession()
+    $<HTMLAnchorElement>('open').href = `${session?.server ?? ''}/applications?app=${encodeURIComponent(result.application.id)}`
+    say(result.created ? t('saved') : t('already'), true)
+    show('done')
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) {
+      signOut.hidden = true
+      show('login')
+      say(t('signedOut'))
+    } else say(err instanceof ApiError ? err.message : t('unreachable'))
+  } finally {
+    saveButton.disabled = false
+    saveButton.textContent = t('save')
+  }
+})
+
+signOut.addEventListener('click', async () => {
+  await clearSession()
+  signOut.hidden = true
+  say(null)
+  show('login')
+})
+
+void (async () => {
+  const session = await loadSession()
+  if (session) {
+    signOut.hidden = false
+    await startCapture()
+  } else {
+    field('server').value = 'localhost:3000'
+    show('login')
+  }
+})()
