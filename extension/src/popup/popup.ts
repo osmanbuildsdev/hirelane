@@ -1,5 +1,6 @@
+import type { AutofillResult } from '../background'
 import type { CapturedJob } from '../content/types'
-import { ApiError, capture, clearSession, lastLogin, loadSession, signIn } from './api'
+import { ApiError, capture, clearSession, LAST_CAPTURE, lastLogin, loadSession, signIn } from './api'
 import { t } from './i18n'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -10,6 +11,9 @@ const reading = $<HTMLParagraphElement>('reading')
 const done = $<HTMLDivElement>('done')
 const signOut = $<HTMLButtonElement>('sign-out')
 const saveButton = $<HTMLButtonElement>('save')
+const autofillSection = $<HTMLElement>('autofill')
+const fillButton = $<HTMLButtonElement>('fill')
+const openProfile = $<HTMLAnchorElement>('open-profile')
 const field = (id: string) => $<HTMLInputElement>(id)
 
 let captured: CapturedJob | null = null
@@ -24,6 +28,7 @@ function show(view: 'login' | 'reading' | 'capture' | 'done' | 'none') {
   reading.hidden = view !== 'reading'
   captureForm.hidden = view !== 'capture'
   done.hidden = view !== 'done'
+  autofillSection.hidden = view === 'login' || view === 'reading'
 }
 
 function say(text: string | null, ok = false) {
@@ -98,6 +103,7 @@ captureForm.addEventListener('submit', async (e) => {
   saveButton.textContent = t('saving')
   try {
     const result = await capture(job)
+    await chrome.storage.session.set({ [LAST_CAPTURE]: { id: result.application.id, at: Date.now() } }).catch(() => undefined)
     const session = await loadSession()
     $<HTMLAnchorElement>('open').href = `${session?.server ?? ''}/applications?app=${encodeURIComponent(result.application.id)}`
     say(result.created ? t('saved') : t('already'), true)
@@ -111,6 +117,35 @@ captureForm.addEventListener('submit', async (e) => {
   } finally {
     saveButton.disabled = false
     saveButton.textContent = t('save')
+  }
+})
+
+fillButton.addEventListener('click', async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+  if (!tab?.id) return
+  say(null)
+  openProfile.hidden = true
+  fillButton.disabled = true
+  fillButton.textContent = t('filling')
+  try {
+    // The worker does the work, so it finishes even if this popup closes.
+    const r = (await chrome.runtime.sendMessage({ type: 'hirelane.autofill', tabId: tab.id })) as AutofillResult | undefined
+    if (!r) say(t('unreachable'))
+    else if (r.ok) say(t('doneSummary', { n: r.filled }), true)
+    else if (r.error === 'signedOut') {
+      signOut.hidden = true
+      show('login')
+      say(t('signedOut'))
+    } else if (r.error === 'emptyProfile') {
+      say(t('emptyProfile'))
+      openProfile.href = `${(await loadSession())?.server ?? ''}/profile`
+      openProfile.hidden = false
+    } else if (r.error === 'noForm') say(t('noForm'))
+    else if (r.error === 'unreadable') say(t('cantRead'))
+    else say(r.message ?? t('unreachable'))
+  } finally {
+    fillButton.disabled = false
+    fillButton.textContent = t('fillForm')
   }
 })
 

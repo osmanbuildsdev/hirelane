@@ -1,33 +1,77 @@
-import { elementToText, textOf } from '../text'
+import { elementToText, oneLine, textOf } from '../text'
 import type { JobParser } from '../types'
 
 /**
+ * Signed-in LinkedIn titles the tab "Role | Company | LinkedIn", sometimes with a "(3) "
+ * notification prefix. Search and feed pages have fewer parts and are ignored.
+ */
+export function fromTabTitle(title: string): { title?: string; companyName?: string } {
+  const parts = oneLine(title)
+    .replace(/^\(\d+\+?\)\s*/, '')
+    .split(/\s+\|\s+/)
+  if (parts.length < 3 || parts[parts.length - 1] !== 'LinkedIn') return {}
+  return { title: parts[0], companyName: parts[1] }
+}
+
+/** First company link in the job's top card (or main content), by its stable /company/ URL. */
+function companyLink(doc: Document): string {
+  const scopes = ['.job-details-jobs-unified-top-card__container--two-pane', '.jobs-unified-top-card', '.top-card-layout', 'main']
+  for (const scope of scopes) {
+    const root = doc.querySelector(scope)
+    if (!root) continue
+    for (const a of root.querySelectorAll<HTMLAnchorElement>('a[href*="/company/"]')) {
+      const text = oneLine(a.textContent)
+      if (text) return text
+    }
+  }
+  return ''
+}
+
+/**
  * LinkedIn job pages: public (/jobs/view/<id>) and the signed-in split view (?currentJobId=<id>).
- * Selectors cover both layouts as of late 2026; LinkedIn changes markup often, so every field
- * falls back to JSON-LD and the generic parser.
+ * Class names change often, so each field has several selectors and then a fallback that does not
+ * depend on classes: the tab title, the /company/ link and the long-lived #job-details id.
  */
 export const linkedin: JobParser = {
   name: 'linkedin',
   matches: (url) => /(^|\.)linkedin\.com$/.test(url.hostname) && url.pathname.startsWith('/jobs'),
   parse(doc, url) {
     const id = url.searchParams.get('currentJobId') ?? url.pathname.match(/\/jobs\/view\/(?:[^/]*-)?(\d+)/)?.[1]
-    const description = doc.querySelector('.show-more-less-html__markup, #job-details, .jobs-description__content')
+    const tab = fromTabTitle(doc.title)
+    const description = doc.querySelector(
+      [
+        '#job-details',
+        '.jobs-description__content',
+        '.jobs-description-content__text',
+        '.jobs-box__html-content',
+        '.show-more-less-html__markup',
+        '[class*="jobs-description"]',
+      ].join(', '),
+    )
     return {
       url: id ? `https://www.linkedin.com/jobs/view/${id}/` : undefined,
-      title: textOf(doc, [
-        '.job-details-jobs-unified-top-card__job-title h1',
-        '.jobs-unified-top-card__job-title',
-        '.top-card-layout__title',
-        'h1',
-      ]),
-      companyName: textOf(doc, [
-        '.job-details-jobs-unified-top-card__company-name a',
-        '.job-details-jobs-unified-top-card__company-name',
-        '.topcard__org-name-link',
-        '.top-card-layout__second-subline a',
-      ]),
+      title:
+        textOf(doc, [
+          '.job-details-jobs-unified-top-card__job-title h1',
+          '.job-details-jobs-unified-top-card__job-title',
+          '.jobs-unified-top-card__job-title',
+          '.top-card-layout__title',
+          'main h1',
+        ]) || tab.title,
+      companyName:
+        textOf(doc, [
+          '.job-details-jobs-unified-top-card__company-name a',
+          '.job-details-jobs-unified-top-card__company-name',
+          '.jobs-unified-top-card__company-name',
+          '.topcard__org-name-link',
+          '.top-card-layout__second-subline a',
+        ]) ||
+        companyLink(doc) ||
+        tab.companyName,
       location: textOf(doc, [
         '.job-details-jobs-unified-top-card__primary-description-container .tvm__text',
+        '.job-details-jobs-unified-top-card__tertiary-description-container .tvm__text',
+        '.jobs-unified-top-card__bullet',
         '.topcard__flavor--bullet',
       ]),
       description: description ? elementToText(description) : undefined,

@@ -63,6 +63,10 @@ public final class ApiClient {
     return exchange(http.post().uri(path).contentType(MediaType.APPLICATION_JSON).body(body), MAP);
   }
 
+  public Res<Map<String, Object>> put(String path, Object body) {
+    return exchange(http.put().uri(path).contentType(MediaType.APPLICATION_JSON).body(body), MAP);
+  }
+
   public Res<Map<String, Object>> patch(String path, Object body) {
     return exchange(http.patch().uri(path).contentType(MediaType.APPLICATION_JSON).body(body), MAP);
   }

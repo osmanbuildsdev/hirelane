@@ -2,7 +2,8 @@
 
 _Last updated: December 2026_
 
-The Hirelane extension saves job postings to a Hirelane server **that you run or choose**.
+The Hirelane extension saves job postings to a Hirelane server **that you run or choose**, and
+fills job application forms with the profile you keep on that server.
 The extension's authors do not operate a server and receive no data.
 
 ## What the extension reads
@@ -11,12 +12,24 @@ Only when you click the extension's button, it reads the job posting on the curr
 title, company, location, link, description, and any text you selected. It does not read pages
 in the background, other tabs, or your browsing history.
 
+Only when you click "Fill this form", it reads the form fields on the current tab (their labels,
+names, types and choices) and the posting text on the same page, to decide what to fill. It never
+reads password fields and never submits a form: you review the page and submit it yourself.
+
 ## What it stores and sends
 
 - It stores your Hirelane server address, email and session tokens in the browser's local
   extension storage. Your password is not stored.
 - When you press "Save to Hirelane" it sends the posting details, after you have reviewed them,
   to your Hirelane server only.
+- When you press "Fill this form" it downloads your profile (and your default résumé, if the form
+  asks for one) from your Hirelane server and writes them into the form on the current tab. Open
+  questions on the form, with the posting text, are sent to your Hirelane server so it can draft
+  answers. Your server's AI step receives no names, contact details, address, birth date or links
+  from your profile. If you configured a cloud AI provider on your server, that provider receives
+  the questions, the posting, your résumé text and your answer bank.
+- Equal-opportunity questions (gender, ethnicity, disability and similar) and consent checkboxes
+  are never filled.
 - It requests no access to any website. It reads the open tab only through the click-time
   `activeTab` permission.
 

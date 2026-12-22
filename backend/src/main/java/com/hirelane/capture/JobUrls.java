@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-final class JobUrls {
+public final class JobUrls {
 
   private JobUrls() {}
 
@@ -15,7 +15,7 @@ final class JobUrls {
    * Drops the fragment, tracking parameters and a trailing slash, and lowercases scheme and host,
    * so the same posting maps to one URL.
    */
-  static String normalize(String url) {
+  public static String normalize(String url) {
     try {
       URI u = new URI(url.strip());
       if (u.getScheme() == null || u.getRawAuthority() == null) return url.strip();
