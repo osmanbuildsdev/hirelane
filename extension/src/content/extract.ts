@@ -21,6 +21,9 @@ function fill(target: Partial<CapturedJob>, from: Partial<CapturedJob>) {
 export function extractJob(doc: Document, href: string, selection = ''): CapturedJob {
   const url = new URL(href)
   const site = PARSERS.find((p) => p.matches(url))
+  if (site?.isPosting && !site.isPosting(doc, url)) {
+    return { url: url.href, title: '', companyName: '', location: '', description: '', source: site.parse(doc, url).source }
+  }
   const job: Partial<CapturedJob> = {}
   // The site parser knows the canonical posting URL better than JSON-LD does.
   if (site) {

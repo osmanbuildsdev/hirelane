@@ -89,6 +89,40 @@ describe('LinkedIn without known class names', () => {
     })
   })
 
+  it('saves the posting the pane shows when the address bar has already moved on', () => {
+    // Clicked another job in the list; the address changed, the pane has not loaded yet.
+    const doc = page(`
+      <div class="job-details-jobs-unified-top-card__job-title">
+        <h1><a href="/jobs/view/4496672100/?trk=x">Senior Software Engineer, Fullstack</a></h1>
+      </div>
+      <div class="job-details-jobs-unified-top-card__company-name"><a href="/company/affirm">Affirm</a></div>
+      <div id="job-details"><p>At Affirm, we exist for the moments that matter.</p></div>`)
+    const job = extractJob(doc, 'https://www.linkedin.com/jobs/search/?currentJobId=4459580851&keywords=ledger')
+    expect(job).toMatchObject({
+      url: 'https://www.linkedin.com/jobs/view/4496672100/',
+      title: 'Senior Software Engineer, Fullstack',
+      companyName: 'Affirm',
+    })
+  })
+
+  it('reads nothing from a search page with no posting open', () => {
+    const doc = page(`
+      <head>
+        <title>11.000+ Software Engineer, Remote Jobs in Birleşik Devletler | LinkedIn</title>
+        <meta name="description" content="Today's top 11,000+ Software Engineer, Remote jobs in Birleşik Devletler.">
+        <meta property="og:title" content="11.000+ Software Engineer, Remote Jobs in Birleşik Devletler">
+      </head>
+      <body><main><h1>11.000+ Software Engineer, Remote Jobs in Birleşik Devletler</h1>
+        <div><a href="/company/affirm">Affirm</a></div></main></body>`)
+    const job = extractJob(doc, 'https://www.linkedin.com/jobs/search/?keywords=software%20engineer&currentJobId=4457343355')
+    expect(job).toMatchObject({ title: '', companyName: '', description: '', source: 'LINKEDIN' })
+  })
+
+  it('still reads a bare <h1> on a posting page', () => {
+    const doc = page('<main><h1>Platform Engineer</h1><div><a href="/company/atlas">Atlas</a></div></main>')
+    expect(extractJob(doc, 'https://www.linkedin.com/jobs/view/123/')).toMatchObject({ title: 'Platform Engineer', companyName: 'Atlas' })
+  })
+
   it('ignores search-page tab titles', async () => {
     const { fromTabTitle } = await import('./parsers/linkedin')
     expect(fromTabTitle('Java jobs in Istanbul | LinkedIn')).toEqual({})
