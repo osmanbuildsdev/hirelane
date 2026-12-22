@@ -192,7 +192,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
               <Field id={`exp-${i}-company`} label={t('profile.company')}>
                 <Input id={`exp-${i}-company`} value={e.company ?? ''} onChange={(ev) => setExp(i, { company: ev.target.value || null })} />
               </Field>
-              <Field id={`exp-${i}-title`} label={t('profile.title')}>
+              <Field id={`exp-${i}-title`} label={t('profile.jobTitle')}>
                 <Input id={`exp-${i}-title`} value={e.title ?? ''} onChange={(ev) => setExp(i, { title: ev.target.value || null })} />
               </Field>
               <Field id={`exp-${i}-start`} label={t('profile.start')}>

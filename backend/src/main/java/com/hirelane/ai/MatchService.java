@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -144,8 +145,37 @@ public class MatchService {
       missing =
           postingKeywords.stream().filter(k -> !resumeKeywords.contains(k)).limit(10).toList();
     }
-    List<String> suggestions = clean(r.suggestions(), 3);
+    // Small models list a skill as missing while matching it ("Spring" next to "Spring Boot"), or
+    // miss it in the résumé text. Neither is missing, and advice to add it is wrong too.
+    List<String> found = matched;
+    List<String> notMissing =
+        missing.stream()
+            .filter(k -> covered(k, found) || containsIgnoreCase(resumeKeywords, k))
+            .toList();
+    missing = missing.stream().filter(k -> !notMissing.contains(k)).toList();
+    List<String> suggestions =
+        clean(r.suggestions(), 10).stream()
+            .filter(s -> notMissing.stream().noneMatch(k -> quotes(s, k)))
+            .limit(3)
+            .toList();
     return new MatchResponse(score, matched, missing, suggestions);
+  }
+
+  /** True when a matched keyword contains this one, e.g. "Spring Boot" covers "Spring". */
+  private static boolean covered(String keyword, List<String> matched) {
+    String k = keyword.toLowerCase(Locale.ROOT);
+    return matched.stream().anyMatch(m -> m.toLowerCase(Locale.ROOT).contains(k));
+  }
+
+  private static boolean containsIgnoreCase(Set<String> set, String value) {
+    return set.stream().anyMatch(s -> s.equalsIgnoreCase(value));
+  }
+
+  /** The suggestion names the keyword in quotes: 'Spring' or "Spring". */
+  private static boolean quotes(String suggestion, String keyword) {
+    String s = suggestion.toLowerCase(Locale.ROOT);
+    String k = keyword.toLowerCase(Locale.ROOT);
+    return s.contains("'" + k + "'") || s.contains("\"" + k + "\"");
   }
 
   private static List<String> clean(List<String> items, int max) {

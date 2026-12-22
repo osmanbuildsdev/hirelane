@@ -110,9 +110,19 @@ public class AutofillService {
     this.template = template;
   }
 
-  /** Everything every question of one form is answered from. */
+  /**
+   * Everything every question of one form is answered from.
+   *
+   * @param candidateSources profile, résumé and bank: what the candidate has actually done
+   */
   record Context(
-      Map<String, Object> params, Map<String, UUID> refs, String sources, Set<String> known) {}
+      Map<String, Object> params,
+      Map<String, UUID> refs,
+      String sources,
+      Set<String> known,
+      String company,
+      String candidateSources,
+      List<String> bankAnswers) {}
 
   public AutofillResponse answer(UUID userId, AutofillRequest req) {
     ai.requireEnabled();
@@ -160,7 +170,15 @@ public class AutofillService {
     params.put("resume", orNone(resumeText));
     params.put("bank", orNone(bankText.toString().strip()));
     String sources = String.join("\n", profileText, resumeText, bankText, jobText);
-    var ctx = new Context(params, refs, sources, keywords.extract(sources));
+    var ctx =
+        new Context(
+            params,
+            refs,
+            sources,
+            keywords.extract(sources),
+            company,
+            String.join("\n", profileText, resumeText, bankText),
+            answers.stream().map(BankAnswerResponse::answer).toList());
 
     long deadline = System.nanoTime() + BUDGET.toNanos();
     List<Answer> out = new ArrayList<>();
@@ -188,21 +206,70 @@ public class AutofillService {
     params.put("language", language);
     params.put("constraint", constraintFor(q));
     OneAnswer raw = ai.call("autofill", template, params, OneAnswer.class);
-    if (raw != null && wrongLanguage(raw.answer(), language)) {
-      // Small models drift into the language of the sources; ask once more, firmly.
-      params.put(
-          "constraint",
-          constraintFor(q)
-              + "\nThe answer MUST be written in "
-              + language
-              + ". Translate the facts if the sources use another language.");
+    String fix = raw == null ? null : correction(raw.answer(), language, ctx, q);
+    if (fix != null) {
+      // Small models drift: wrong language, a copied bank answer, or the target company named as
+      // a past employer. Ask once more with the problem spelled out.
+      params.put("constraint", constraintFor(q) + "\n" + fix);
       raw = ai.call("autofill", template, params, OneAnswer.class);
     }
     Answer a = clean(q, raw, ctx.refs(), ctx.known(), ctx.sources(), keywords::extract);
-    if (!a.answer().isEmpty() && wrongLanguage(a.answer(), language)) {
-      return new Answer(a.id(), a.answer(), "low", a.usedAnswerIds());
+    boolean stillWrong =
+        !a.answer().isEmpty()
+            && (wrongLanguage(a.answer(), language)
+                || claimsPastWork(a.answer(), ctx.company(), ctx.candidateSources()));
+    return stillWrong ? new Answer(a.id(), a.answer(), "low", a.usedAnswerIds()) : a;
+  }
+
+  /** What to tell the model when its first answer needs another try, or null when it is fine. */
+  private static String correction(String answer, String language, Context ctx, Question q) {
+    if (answer == null || answer.isBlank()) return null;
+    if (wrongLanguage(answer, language)) {
+      return "The answer MUST be written in "
+          + language
+          + ". Translate the facts if the sources use another language.";
     }
-    return a;
+    if (claimsPastWork(answer, ctx.company(), ctx.candidateSources())) {
+      return "The candidate has NEVER worked at "
+          + ctx.company()
+          + ". Describe only work done at employers named in the CANDIDATE PROFILE or RESUME.";
+    }
+    boolean open = q.options() == null || q.options().isEmpty();
+    if (open && copiesBank(answer, ctx.bankAnswers())) {
+      return "Do not copy the answer bank text. Rewrite it for "
+          + (ctx.company() == null ? "this role" : ctx.company())
+          + " and connect it to one thing the JOB POSTING asks for.";
+    }
+    return null;
+  }
+
+  /**
+   * The answer presents the company being applied to as a place the candidate worked, e.g. "At
+   * Northwind Labs, I led..." or "I built ... at Northwind Labs", while no profile, résumé or bank
+   * entry mentions that company.
+   */
+  static boolean claimsPastWork(String answer, String company, String candidateSources) {
+    if (answer == null || company == null || company.isBlank()) return false;
+    String c = Pattern.quote(company.strip());
+    if (Pattern.compile(c, Pattern.CASE_INSENSITIVE).matcher(candidateSources).find()) return false;
+    Pattern atCompanyI =
+        Pattern.compile(
+            "(^|[.!?]\\s+)(at|for|with)\\s+" + c + "\\s*,?\\s+(I|we)\\b", Pattern.CASE_INSENSITIVE);
+    Pattern iDidAtCompany =
+        Pattern.compile(
+            "\\b(I|we)\\s+(led|built|worked|developed|implemented|designed|created|shipped|made|ran|"
+                + "managed|maintained|wrote|delivered)\\b[^.!?]{0,80}\\b(at|for)\\s+"
+                + c,
+            Pattern.CASE_INSENSITIVE);
+    return atCompanyI.matcher(answer).find() || iDidAtCompany.matcher(answer).find();
+  }
+
+  /** The answer is one of the bank answers, word for word apart from spacing and case. */
+  static boolean copiesBank(String answer, List<String> bankAnswers) {
+    String a = answer.replaceAll("\\s+", " ").strip().toLowerCase(Locale.ROOT);
+    return bankAnswers.stream()
+        .map(b -> b.replaceAll("\\s+", " ").strip().toLowerCase(Locale.ROOT))
+        .anyMatch(b -> b.equals(a));
   }
 
   private ApplicationResponse findApplication(UUID userId, AutofillRequest req) {
