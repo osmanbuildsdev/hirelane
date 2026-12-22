@@ -110,7 +110,10 @@ public class AuthService {
     refreshTokens.findByTokenHash(TokenHasher.sha256(rawToken)).ifPresent(RefreshToken::revoke);
   }
 
-  private TokenResponse issueTokens(User user) {
+  /**
+   * New access and refresh tokens for a user who proved who they are (password or pairing code).
+   */
+  TokenResponse issueTokens(User user) {
     String raw = TokenHasher.newToken();
     Instant expiresAt = clock.instant().plus(props.refreshTokenTtl());
     refreshTokens.save(new RefreshToken(user.getId(), TokenHasher.sha256(raw), expiresAt));

@@ -208,7 +208,12 @@ cd extension && npm ci && npm run build
 ```
 
 In Chrome open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select
-`extension/dist`. Sign in with the address you open Hirelane at, for example `localhost:3000`.
+`extension/dist`.
+
+To connect it, open **Settings** in Hirelane and click **Connect the extension**. In the extension,
+enter the address you open Hirelane at (for example `localhost:3000`) and the 6-digit code. The
+code works once and expires after 10 minutes, so you never type your password into the extension;
+signing in with email and password is still there if you prefer.
 
 The extension reads a page only when you click one of its buttons, and talks only to your Hirelane
 server. It asks for no access to other websites: your server accepts it through CORS. See the
@@ -348,6 +353,8 @@ The OpenAPI document is served at `/api/v1/openapi`, Swagger UI at `/api/docs`.
 | GET | `/ai/status` | Whether AI is on, which provider and model |
 | POST | `/applications/{id}/match` | Résumé vs. posting match (cached) |
 | GET | `/applications/{id}/match/latest` | Last result, or 204 |
+| POST | `/extension/pairing-codes` | A one-time code that connects the extension (10 minutes) |
+| POST | `/extension/pair` | Used by the extension: trade a code for tokens |
 | POST | `/capture` | Used by the extension: save a posting, never twice |
 | GET | `/stats/overview?days=` | Sent, response rate, interviews, offers, median days to reply |
 | GET | `/stats/sources?days=` | Response rate per source |
@@ -363,6 +370,7 @@ The OpenAPI document is served at `/api/v1/openapi`, Swagger UI at `/api/docs`.
 - Passwords are hashed with BCrypt (cost 12).
 - Refresh tokens are stored as SHA-256 hashes and rotated on every use. Reusing an old refresh token revokes every session of that user.
 - Login responses are identical for unknown emails and wrong passwords.
+- Extension connection codes are stored as SHA-256 hashes, work once, expire after 10 minutes, are replaced by the next code and are rate limited per address.
 - Every query is scoped to the signed-in user. Another user's application id behaves exactly like a missing one (404), which integration tests check for every endpoint.
 - Board moves run under a per-user PostgreSQL advisory lock, so two tabs dragging at once cannot corrupt card order.
 - Uploads are checked by content (PDF signature), not by name or declared type, capped at 5 MB, and stored under generated names.

@@ -78,9 +78,15 @@
     "aiLocal": "Yerelde çalışır. CV'ler ve ilanlar sunucunda kalır.",
     "aiCloud": "Eşleştirme çalıştırdığında CV ve ilan metni bu sağlayıcıya gönderilir.",
     "extension": "Tarayıcı eklentisi",
-    "extensionHint": "Eklentide bu sunucu adresiyle giriş yap:",
+    "extensionHint": "Eklentide bu sunucu adresini, ardından bir bağlantı kodu gir:",
     "copy": "Kopyala",
-    "copied": "Kopyalandı"
+    "copied": "Kopyalandı",
+    "pairConnect": "Eklentiyi bağla",
+    "pairNewCode": "Yeni kod",
+    "pairInstructions": "Hirelane eklentisini aç, yukarıdaki sunucu adresini ve bu kodu gir. Kod bir kez çalışır.",
+    "pairCodeLabel": "Bağlantı kodu {{code}}",
+    "pairExpires": "{{time}} içinde geçersiz olacak",
+    "pairExpired": "Kodun süresi doldu. Yeni bir kod oluştur."
   },
   "errors": {
     "generic": "Bir şeyler ters gitti. Tekrar dene.",
