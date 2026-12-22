@@ -20,4 +20,9 @@ export interface JobParser {
   name: string
   matches(url: URL): boolean
   parse(doc: Document, url: URL): Partial<CapturedJob>
+  /**
+   * False when the page is the site's list or search view with no posting open. Nothing is read
+   * then, not even generic page metadata, so a search heading never becomes a job title.
+   */
+  isPosting?(doc: Document, url: URL): boolean
 }
