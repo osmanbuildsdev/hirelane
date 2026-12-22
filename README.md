@@ -1,56 +1,199 @@
-# Hirelane
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hirelane-logo-dark.svg">
+  <img src="docs/assets/hirelane-logo.svg" alt="Hirelane" width="320">
+</picture>
 
 **Your job search, in one lane.**
-A self-hosted, open-source job application tracker with optional local AI.
+
+A self-hosted, open-source job application tracker. Save postings from any job site, follow every
+application on one board, and let a browser extension fill application forms from your own profile.
+The optional AI runs on your machine.
 
 [![CI](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml/badge.svg)](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E6B52.svg)](LICENSE)
+![Java 21](https://img.shields.io/badge/Java-21-1E6B52?logo=openjdk&logoColor=white)
+![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4.1-1E6B52?logo=springboot&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-1E6B52?logo=react&logoColor=white)
+![Local AI](https://img.shields.io/badge/AI-Ollama_(local)-1E6B52?logo=ollama&logoColor=white)
 
-> Status: v0.1, first release. Feedback and bug reports are welcome.
+[Quick start](#quick-start) · [Features](#features) · [Browser extension](#browser-extension) · [AI](#ai) · [Tech stack](#tech-stack) · [Development](#local-development) · [API](#api)
+
+<img src="docs/screenshots/board.png" alt="Hirelane board with applications in Saved, Applied, Interview and Offer columns" width="900">
+
+</div>
+
+> Status: v0.1. Feedback and bug reports are welcome.
 
 ## Why Hirelane?
 
-- **Free and open source.** MIT licensed.
-- **Your data stays with you.** One `docker compose up` on your own machine or server.
-- **Local AI.** Résumé-to-posting match scores with Ollama; nothing leaves your machine.
+Job hunting across LinkedIn, Kariyer.net, company career pages and referrals gets messy fast: which
+role did you apply to, with which résumé, and who never replied? Hosted trackers solve this but keep
+your job search on their servers and charge for the useful parts.
+
+- **Free and open source.** MIT licensed, no account on anyone else's server.
+- **Your data stays with you.** One `docker compose up` on your laptop or home server.
+- **Local AI.** Résumé matching and form answers run on [Ollama](https://ollama.com) by default.
+  Your name, contact details, address, birth date and links are never part of a prompt.
 
 ## Features
 
-- **Kanban board and table** for every application, with drag and drop, search and filters
-- **Timeline and notes** on each application
-- **Résumé library**: know which version you sent where, and which one gets replies
-- **AI match score** between your résumé and a posting, with missing skills and honest suggestions
-- **Follow-up reminders** when an application goes quiet
-- **Dashboard**: response rate, time to reply, which sources actually answer
-- **Browser extension**: save the posting you are looking at in one click
-- **English and Turkish**
+### Track every application
+
+Drag cards across **Saved → Applied → Interview → Offer**, or switch to a sortable table with search
+and filters. Each application keeps its own timeline, notes, the résumé you sent, and an AI match
+score against the posting.
+
+<img src="docs/screenshots/application.png" alt="Application drawer with a résumé match score of 70, matched and missing skills" width="900">
+
+### See what works
+
+The dashboard shows your response rate, how long companies take to reply, how far applications get,
+and which sources actually answer. Applications that go quiet show up as follow-up reminders.
+
+<img src="docs/screenshots/dashboard.png" alt="Dashboard with applications sent, response rate, pipeline, weekly activity and response rate by source" width="900">
+
+### Fill application forms
+
+On an application form, click **Fill this form** in the extension. Contact fields, links, location and
+your résumé PDF come straight from your profile. Open questions such as "Why do you want to work
+here?" are answered by the AI for that posting, using your profile, your résumé and your own answers.
+
+Every filled field is highlighted: **green** came from your profile, **yellow** was written by the AI,
+**orange** is a weak answer worth a second look. Hirelane never presses submit, never overwrites what
+you typed, and leaves some questions to you on purpose: how you heard about the job, work
+authorization, visa and sponsorship, equal-opportunity surveys and consent boxes.
+
+<img src="docs/screenshots/extension-autofill.png" alt="An application form filled by Hirelane: contact fields in green, AI answers in yellow, 'How did you hear about us' and work authorization left empty" width="900">
+
+### Your profile and answer bank
+
+Write your details once, or let the AI draft them from your résumé. The answer bank holds your own
+answers to questions forms keep asking; the AI keeps their ideas and tone and rewrites them for each
+posting.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/profile.png" alt="Profile page with personal details and links"></td>
+    <td><img src="docs/screenshots/answer-bank.png" alt="Answer bank with two saved answers and suggested questions"></td>
+  </tr>
+</table>
+
+Also included: a résumé library that shows which version gets replies, English and Turkish
+interfaces, and a [REST API](#api) with OpenAPI docs.
 
 ## Quick start
+
+You need [Docker](https://docs.docker.com/get-docker/).
 
 ```bash
 git clone https://github.com/osmanbuildsdev/hirelane.git && cd hirelane
 cp .env.example .env        # set POSTGRES_PASSWORD and HIRELANE_JWT_SECRET (openssl rand -base64 48)
-docker compose up -d        # open http://localhost:3000
+docker compose up -d --build
 ```
 
-With local AI: set `HIRELANE_AI_PROVIDER=ollama` in `.env`, then `docker compose --profile ai up -d`.
-The first start downloads the model (about 5 GB for `llama3.1:8b`).
+Open <http://localhost:3000> and create an account. The first build takes a few minutes. Once
+releases are published you can drop `--build` and pull the prebuilt images instead.
 
-Want to look around first? Set `HIRELANE_DEMO=true` and sign in as `demo@hirelane.dev` /
-`hirelane-demo` to see 25 sample applications. Do not use the demo flag on a real server.
+**Want to look around first?** Set `HIRELANE_DEMO=true` in `.env` and sign in as
+`demo@hirelane.dev` / `hirelane-demo` to see 25 sample applications. Never use the demo flag on a
+real server.
 
-Upgrade: `docker compose pull && docker compose up -d`. Data lives in the `pgdata` and `uploads`
-volumes; back them up with `docker compose exec postgres pg_dump -U hirelane hirelane > backup.sql`.
+**With local AI:** set `HIRELANE_AI_PROVIDER=ollama` in `.env`, then run
+`docker compose --profile ai up -d --build`. The first start downloads the model; see [AI](#ai) for
+smaller ones.
 
-## Stack
+Upgrade with `git pull && docker compose up -d --build`. Your data lives in the `pgdata` and
+`uploads` volumes. Back it up with:
 
-| Layer    | Tech                                                                 |
-| -------- | -------------------------------------------------------------------- |
-| Backend  | Java 21, Spring Boot 4.1, Spring Security (JWT), JPA, Flyway, PostgreSQL 16 |
+```bash
+docker compose exec postgres pg_dump -U hirelane hirelane > backup.sql
+```
+
+## Browser extension
+
+<img src="docs/screenshots/extension-popup.png" alt="Extension popup with the posting's role, company, location and link, a Save to Hirelane button and a Fill this form button" width="300" align="right">
+
+The Chrome extension (Manifest V3) does two things:
+
+- **Save to Hirelane** reads the job posting on the open tab (role, company, location, description)
+  and adds it to your board. Saving the same posting twice does nothing. It reads schema.org
+  JSON-LD on any site and has dedicated parsers for LinkedIn and Kariyer.net.
+- **Fill this form** fills the application form on the open tab, as described
+  [above](#fill-application-forms).
+
+Install it from source:
+
+```bash
+cd extension && npm ci && npm run build
+```
+
+In Chrome open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select
+`extension/dist`. Sign in with the address you open Hirelane at, for example `localhost:3000`.
+
+The extension reads a page only when you click one of its buttons, and talks only to your Hirelane
+server. It asks for no access to other websites: your server accepts it through CORS. See the
+[privacy policy](docs/PRIVACY.md).
+
+<br clear="right">
+
+## AI
+
+AI is off until you pick a provider. Hirelane uses it for three things:
+
+| Feature | What it does |
+| --- | --- |
+| Résumé match | Scores a résumé against a posting (0–100), lists matched and missing skills and up to three suggestions that never invent experience. Results are cached per résumé, posting and model. |
+| Profile import | Drafts your profile from your résumé. Only empty fields are filled, and nothing is saved until you press Save. |
+| Form answers | Writes answers to open questions on an application form, one question at a time, in the question's language or the one you choose in your profile. |
+
+Choose a provider in `.env`:
+
+```bash
+HIRELANE_AI_PROVIDER=ollama            # local: nothing leaves your machine
+HIRELANE_AI_MODEL=qwen2.5:3b           # optional, default llama3.1:8b
+
+HIRELANE_AI_PROVIDER=google-genai      # or a hosted model
+GEMINI_API_KEY=...
+HIRELANE_AI_PROVIDER=openai
+OPENAI_API_KEY=...
+```
+
+For local models, `qwen2.5:3b` (about 2 GB) runs on a laptop GPU and answers a form question in a
+few seconds. `llama3.1:8b` (about 5 GB) writes better answers if you have the memory. Whatever the
+model, read its answers before you submit.
+
+Model output is never trusted as is. Scores are clamped, lists are cleaned, option answers must match
+the form's choices, answers that name a technology or a number found in none of your sources are
+flagged or dropped, and an answer that presents the company you are applying to as a past employer
+is retried, then flagged.
+
+## Tech stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=java,spring,gradle,postgres,react,ts,vite,tailwind,docker,githubactions&perline=10" alt="Java, Spring, Gradle, PostgreSQL, React, TypeScript, Vite, Tailwind CSS, Docker, GitHub Actions">
+</p>
+
+| Layer | Tech |
+| --- | --- |
+| Backend | Java 21, Spring Boot 4.1, Spring Security (JWT), Spring Data JPA, Flyway, PostgreSQL 16 |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, react-i18next |
-| AI       | Spring AI 2.1 (Ollama, Google Gemini or OpenAI), Apache PDFBox |
+| AI | Spring AI 2.1 with Ollama, Google Gemini or OpenAI; Apache PDFBox for résumé text |
 | Extension | Chrome Manifest V3, TypeScript, no runtime dependencies |
-| Tests    | JUnit 5, Testcontainers, Vitest, Testing Library                     |
+| Tests | JUnit 5, Testcontainers, Vitest, Testing Library |
+| Delivery | Docker images for amd64 and arm64, GitHub Actions, CodeQL |
+
+```mermaid
+flowchart LR
+  ext["Browser extension"] -->|"save posting, fill form"| api
+  web["Web app (React)"] --> api["API (Spring Boot)"]
+  api --> db[("PostgreSQL")]
+  api --> files[("Résumé PDFs")]
+  api -.->|"optional"| ai["Ollama, Gemini or OpenAI"]
+```
+
+More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Local development
 
@@ -77,75 +220,59 @@ cd frontend && npm run lint && npm run typecheck && npm test
 cd extension && npm run lint && npm test
 ```
 
-More: [architecture](docs/ARCHITECTURE.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md).
-
-## AI matching
-
-Off by default. Pick one provider with environment variables:
-
-```bash
-# Local, nothing leaves your machine
-HIRELANE_AI_PROVIDER=ollama            # run: docker compose -f docker-compose.dev.yml --profile ai up -d
-                                       # then: docker exec -it <ollama> ollama pull llama3.1:8b
-# or a hosted model
-HIRELANE_AI_PROVIDER=google-genai  GEMINI_API_KEY=...
-HIRELANE_AI_PROVIDER=openai        OPENAI_API_KEY=...
-HIRELANE_AI_MODEL=...                  # optional override
-```
-
-The match compares a résumé with the job description and returns a 0–100 score, matched and missing
-skills, and at most three suggestions that never invent experience. Results are cached per résumé
-text, posting text and model, so re-opening an application does not call the model again.
-
-## Browser extension
-
-```bash
-cd extension && npm ci && npm run build
-```
-
-In Chrome open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select
-`extension/dist`. Sign in with the address you open Hirelane at (for example `localhost:3000`).
-The extension reads a page only when you click its button. It needs no access to other sites: your
-Hirelane server accepts it through CORS.
+See [CONTRIBUTING.md](CONTRIBUTING.md), including how to add a parser for a new job site.
 
 ## API
 
 All endpoints live under `/api/v1`. Errors use [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457).
-The OpenAPI document is served at `/api/v1/openapi`.
+The OpenAPI document is served at `/api/v1/openapi`, Swagger UI at `/api/docs`.
 
-| Method | Path                | Description                                   |
-| ------ | ------------------- | --------------------------------------------- |
-| POST   | `/auth/register`    | Create an account, returns tokens             |
-| POST   | `/auth/login`       | Returns an access token (15 min) and refresh token (14 days) |
-| POST   | `/auth/refresh`     | Rotates the refresh token                     |
-| POST   | `/auth/logout`      | Revokes the refresh token                     |
-| GET    | `/me`               | Current user and settings                     |
-| PATCH  | `/me/settings`      | Update name, language, reminders, AI provider |
-| GET    | `/applications`     | Filter (`status`, `source`, `q`), sort and page applications |
-| GET    | `/applications/board` | All applications ordered by column and position |
-| POST   | `/applications`     | Create; the company is matched by name or created |
-| GET    | `/applications/{id}` | One application                              |
-| PATCH  | `/applications/{id}` | Partial update                               |
-| PATCH  | `/applications/{id}/move` | Move to a status column and index (kanban drag and drop) |
-| DELETE | `/applications/{id}` | Delete with its timeline                     |
-| GET    | `/applications/{id}/events` | Timeline, newest first                |
-| POST   | `/applications/{id}/notes` | Add a note to the timeline             |
-| GET    | `/companies?q=`     | Company autocomplete                          |
-| GET    | `/resumes`          | Résumés with usage counts                     |
-| POST   | `/resumes`          | Upload a PDF (multipart `file`, max 5 MB)     |
-| GET    | `/resumes/{id}/file` | Download the PDF                             |
-| PATCH  | `/resumes/{id}`     | Rename or make default                        |
-| DELETE | `/resumes/{id}`     | Delete (applications keep their history)      |
-| GET    | `/ai/status`        | Whether AI is on, which provider and model    |
-| POST   | `/applications/{id}/match` | Résumé vs. posting match (cached)      |
-| GET    | `/applications/{id}/match/latest` | Last result, or 204             |
-| POST   | `/capture`          | Used by the extension: save a posting, never twice |
-| GET    | `/stats/overview?days=` | Sent, response rate, interviews, offers, median days to reply |
-| GET    | `/stats/sources?days=` | Response rate per source                   |
-| GET    | `/stats/activity?weeks=` | Applications sent per week               |
-| GET    | `/reminders`        | Follow-ups due now                            |
-| PATCH  | `/reminders/{id}`   | Mark done or dismiss                          |
-| POST   | `/reminders/{id}/snooze` | Postpone by 1–30 days                    |
+<details>
+<summary>Endpoints</summary>
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/auth/register` | Create an account, returns tokens |
+| POST | `/auth/login` | Returns an access token (15 min) and refresh token (14 days) |
+| POST | `/auth/refresh` | Rotates the refresh token |
+| POST | `/auth/logout` | Revokes the refresh token |
+| GET | `/me` | Current user and settings |
+| PATCH | `/me/settings` | Update name, language, reminders, AI provider |
+| GET | `/applications` | Filter (`status`, `source`, `q`), sort and page applications |
+| GET | `/applications/board` | All applications ordered by column and position |
+| POST | `/applications` | Create; the company is matched by name or created |
+| GET | `/applications/{id}` | One application |
+| PATCH | `/applications/{id}` | Partial update |
+| PATCH | `/applications/{id}/move` | Move to a status column and index (kanban drag and drop) |
+| DELETE | `/applications/{id}` | Delete with its timeline |
+| GET | `/applications/{id}/events` | Timeline, newest first |
+| POST | `/applications/{id}/notes` | Add a note to the timeline |
+| GET | `/companies?q=` | Company autocomplete |
+| GET | `/resumes` | Résumés with usage counts |
+| POST | `/resumes` | Upload a PDF (multipart `file`, max 5 MB) |
+| GET | `/resumes/{id}/file` | Download the PDF |
+| PATCH | `/resumes/{id}` | Rename or make default |
+| DELETE | `/resumes/{id}` | Delete (applications keep their history) |
+| GET | `/profile` | Your autofill profile |
+| PUT | `/profile` | Replace the profile |
+| POST | `/profile/import` | Draft a profile from a résumé with the AI (not saved) |
+| GET | `/answers` | Your answer bank |
+| POST | `/answers` | Add an answer (up to 30) |
+| PUT | `/answers/{id}` | Edit an answer |
+| DELETE | `/answers/{id}` | Delete an answer |
+| POST | `/autofill/answers` | Answers to a form's open questions, written for one posting |
+| GET | `/ai/status` | Whether AI is on, which provider and model |
+| POST | `/applications/{id}/match` | Résumé vs. posting match (cached) |
+| GET | `/applications/{id}/match/latest` | Last result, or 204 |
+| POST | `/capture` | Used by the extension: save a posting, never twice |
+| GET | `/stats/overview?days=` | Sent, response rate, interviews, offers, median days to reply |
+| GET | `/stats/sources?days=` | Response rate per source |
+| GET | `/stats/activity?weeks=` | Applications sent per week |
+| GET | `/reminders` | Follow-ups due now |
+| PATCH | `/reminders/{id}` | Mark done or dismiss |
+| POST | `/reminders/{id}/snooze` | Postpone by 1–30 days |
+
+</details>
 
 ## Security notes
 
@@ -155,8 +282,10 @@ The OpenAPI document is served at `/api/v1/openapi`.
 - Every query is scoped to the signed-in user. Another user's application id behaves exactly like a missing one (404), which integration tests check for every endpoint.
 - Board moves run under a per-user PostgreSQL advisory lock, so two tabs dragging at once cannot corrupt card order.
 - Uploads are checked by content (PDF signature), not by name or declared type, capped at 5 MB, and stored under generated names.
-- Login, registration and AI matching are rate limited.
-- AI output is treated as untrusted: scores are clamped, lists de-duplicated and capped.
+- Login, registration, AI matching and form answers are rate limited.
+- Names, contact details, address, birth date and links from your profile are never sent to an AI provider.
+
+Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 ## License
 
