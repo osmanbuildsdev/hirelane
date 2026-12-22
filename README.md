@@ -1,15 +1,15 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hirelane-logo-dark.svg">
-  <img src="docs/assets/hirelane-logo.svg" alt="Hirelane" width="320">
-</picture>
+**English** · [Türkçe](README.tr.md)
 
-**Your job search, in one lane.**
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/01-hirelane.svg" />
+  <img src="docs/readme/hirelane/en/01-hirelane.svg" alt="Hirelane: your job search, in one lane. A self-hosted tracker that follows each application from saved posting to offer." width="100%" />
+</picture>
 
 A self-hosted, open-source job application tracker. Save postings from any job site, follow every
 application on one board, and let a browser extension fill application forms from your own profile.
-The optional AI runs on your machine.
+AI features are optional and can run on your own machine with Ollama.
 
 [![CI](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml/badge.svg)](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E6B52.svg)](LICENSE)
@@ -19,8 +19,6 @@ The optional AI runs on your machine.
 ![Local AI](https://img.shields.io/badge/AI-Ollama_(local)-1E6B52?logo=ollama&logoColor=white)
 
 [Quick start](#quick-start) · [Features](#features) · [Browser extension](#browser-extension) · [AI](#ai) · [Tech stack](#tech-stack) · [Development](#local-development) · [API](#api)
-
-<img src="docs/screenshots/board.png" alt="Hirelane board with applications in Saved, Applied, Interview and Offer columns" width="900">
 
 </div>
 
@@ -33,9 +31,16 @@ role did you apply to, with which résumé, and who never replied? Hosted tracke
 your job search on their servers and charge for the useful parts.
 
 - **Free and open source.** MIT licensed, no account on anyone else's server.
-- **Your data stays with you.** One `docker compose up` on your laptop or home server.
-- **Local AI.** Résumé matching and form answers run on [Ollama](https://ollama.com) by default.
-  Your name, contact details, address, birth date and links are never part of a prompt.
+- **Your data lives on your server.** One `docker compose up` on your laptop or home server.
+- **AI on your terms.** AI is off until you choose a provider. With [Ollama](https://ollama.com) it
+  runs on your own machine; Google Gemini and OpenAI are supported too, and then the posting, your
+  résumé text and your answers go to that provider. Your name, contact details, address, birth date
+  and links go straight into form fields and are never part of a prompt.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/09-private.svg" />
+  <img src="docs/readme/hirelane/en/09-private.svg" alt="Contact details go from your profile straight into form fields, while your answer bank goes to the AI. In this example the AI is a local Ollama model." width="100%" />
+</picture>
 
 ## Features
 
@@ -45,14 +50,45 @@ Drag cards across **Saved → Applied → Interview → Offer**, or switch to a 
 and filters. Each application keeps its own timeline, notes, the résumé you sent, and an AI match
 score against the posting.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/03-board.svg" />
+  <img src="docs/readme/hirelane/en/03-board.svg" alt="You drag a card from Saved to Applied, Interview and Offer on the Hirelane board. Its notes, résumé and timeline stay with it." width="100%" />
+</picture>
+
+<details>
+<summary>Screenshot: the board with demo data</summary>
+
+<img src="docs/screenshots/board.png" alt="Hirelane board with applications in Saved, Applied, Interview and Offer columns" width="900">
+
+</details>
+
 <img src="docs/screenshots/application.png" alt="Application drawer with a résumé match score of 70, matched and missing skills" width="900">
 
 ### See what works
 
 The dashboard shows your response rate, how long companies take to reply, how far applications get,
-and which sources actually answer. Applications that go quiet show up as follow-up reminders.
+and which sources actually answer.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/08-insights.svg" />
+  <img src="docs/readme/hirelane/en/08-insights.svg" alt="Demo dashboard figures: 20 applications sent, 10 replies (50%), 5 interviews and a median reply time of 8 days." width="100%" />
+</picture>
+
+<details>
+<summary>Screenshot: the dashboard with demo data</summary>
 
 <img src="docs/screenshots/dashboard.png" alt="Dashboard with applications sent, response rate, pipeline, weekly activity and response rate by source" width="900">
+
+</details>
+
+Applications that go quiet show up as follow-up reminders. You choose how many days count as quiet
+in Settings (7 by default). You decide what happens next: mark the reminder done, snooze it or
+dismiss it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/07-reminders.svg" />
+  <img src="docs/readme/hirelane/en/07-reminders.svg" alt="Example follow-up reminder: Tandem Bank has not replied to a Java Developer application in 28 days." width="100%" />
+</picture>
 
 ### Fill application forms
 
@@ -63,9 +99,20 @@ here?" are answered by the AI for that posting, using your profile, your résum�
 Every filled field is highlighted: **green** came from your profile, **yellow** was written by the AI,
 **orange** is a weak answer worth a second look. Hirelane never presses submit, never overwrites what
 you typed, and leaves some questions to you on purpose: how you heard about the job, work
-authorization, visa and sponsorship, equal-opportunity surveys and consent boxes.
+authorization, visa and sponsorship, equal-opportunity surveys and consent boxes. Check the
+highlighted fields, answer the blank ones yourself, then submit.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/05-form.svg" />
+  <img src="docs/readme/hirelane/en/05-form.svg" alt="Fill this form puts profile details and the résumé into the form and an AI draft into an open question. How did you hear about us and work authorization stay blank, and you press Submit." width="100%" />
+</picture>
+
+<details>
+<summary>Screenshot: a form filled by the extension</summary>
 
 <img src="docs/screenshots/extension-autofill.png" alt="An application form filled by Hirelane: contact fields in green, AI answers in yellow, 'How did you hear about us' and work authorization left empty" width="900">
+
+</details>
 
 ### Your profile and answer bank
 
@@ -73,12 +120,22 @@ Write your details once, or let the AI draft them from your résumé. The answer
 answers to questions forms keep asking; the AI keeps their ideas and tone and rewrites them for each
 posting.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/06-answers.svg" />
+  <img src="docs/readme/hirelane/en/06-answers.svg" alt="A saved answer to Why work here? becomes an AI draft tailored to Kestrel Pay, marked for you to review before use." width="100%" />
+</picture>
+
+<details>
+<summary>Screenshots: the profile page and the answer bank</summary>
+
 <table>
   <tr>
     <td><img src="docs/screenshots/profile.png" alt="Profile page with personal details and links"></td>
     <td><img src="docs/screenshots/answer-bank.png" alt="Answer bank with two saved answers and suggested questions"></td>
   </tr>
 </table>
+
+</details>
 
 Also included: a résumé library that shows which version gets replies, English and Turkish
 interfaces, and a [REST API](#api) with OpenAPI docs.
@@ -95,6 +152,11 @@ docker compose up -d --build
 
 Open <http://localhost:3000> and create an account. The first build takes a few minutes. Once
 releases are published you can drop `--build` and pull the prebuilt images instead.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/10-compose.svg" />
+  <img src="docs/readme/hirelane/en/10-compose.svg" alt="docker compose up -d --build starts PostgreSQL, the Spring Boot API and the React web app; then open localhost:3000." width="100%" />
+</picture>
 
 **Want to look around first?** Set `HIRELANE_DEMO=true` in `.env` and sign in as
 `demo@hirelane.dev` / `hirelane-demo` to see 25 sample applications. Never use the demo flag on a
@@ -113,8 +175,6 @@ docker compose exec postgres pg_dump -U hirelane hirelane > backup.sql
 
 ## Browser extension
 
-<img src="docs/screenshots/extension-popup.png" alt="Extension popup with the posting's role, company, location and link, a Save to Hirelane button and a Fill this form button" width="300" align="right">
-
 The Chrome extension (Manifest V3) does two things:
 
 - **Save to Hirelane** reads the job posting on the open tab (role, company, location, description)
@@ -122,6 +182,18 @@ The Chrome extension (Manifest V3) does two things:
   JSON-LD on any site and has dedicated parsers for LinkedIn and Kariyer.net.
 - **Fill this form** fills the application form on the open tab, as described
   [above](#fill-application-forms).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/02-capture.svg" />
+  <img src="docs/readme/hirelane/en/02-capture.svg" alt="On a Northwind Labs job posting, the extension shows the role, company and location, and Save to Hirelane adds it to your board." width="100%" />
+</picture>
+
+<details>
+<summary>Screenshot: the extension popup</summary>
+
+<img src="docs/screenshots/extension-popup.png" alt="Extension popup with the posting's role, company, location and link, a Save to Hirelane button and a Fill this form button" width="300">
+
+</details>
 
 Install it from source:
 
@@ -136,8 +208,6 @@ The extension reads a page only when you click one of its buttons, and talks onl
 server. It asks for no access to other websites: your server accepts it through CORS. See the
 [privacy policy](docs/PRIVACY.md).
 
-<br clear="right">
-
 ## AI
 
 AI is off until you pick a provider. Hirelane uses it for three things:
@@ -148,13 +218,21 @@ AI is off until you pick a provider. Hirelane uses it for three things:
 | Profile import | Drafts your profile from your résumé. Only empty fields are filled, and nothing is saved until you press Save. |
 | Form answers | Writes answers to open questions on an application form, one question at a time, in the question's language or the one you choose in your profile. |
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/04-match.svg" />
+  <img src="docs/readme/hirelane/en/04-match.svg" alt="Example résumé match for a Backend Engineer (Java) role at Kestrel Pay: 70 out of 100, with matched skills and Kafka missing from the résumé." width="100%" />
+</picture>
+
+The score and skills above are an example; real results depend on your résumé, the posting and the
+model.
+
 Choose a provider in `.env`:
 
 ```bash
 HIRELANE_AI_PROVIDER=ollama            # local: nothing leaves your machine
 HIRELANE_AI_MODEL=qwen2.5:3b           # optional, default llama3.1:8b
 
-HIRELANE_AI_PROVIDER=google-genai      # or a hosted model
+HIRELANE_AI_PROVIDER=google-genai      # or a hosted model: postings, résumé text and answers are sent to it
 GEMINI_API_KEY=...
 HIRELANE_AI_PROVIDER=openai
 OPENAI_API_KEY=...
@@ -290,3 +368,8 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 ## License
 
 [MIT](LICENSE)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/11-ticket.svg" />
+  <img src="docs/readme/hirelane/en/11-ticket.svg" alt="Hirelane: self-hosted, optional local AI, MIT licensed. Next stop: offer." width="100%" />
+</picture>
