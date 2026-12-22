@@ -1,7 +1,9 @@
 import { planField } from './autofill/match'
 import type { FillOp, FormField, Profile, ScanResult } from './autofill/types'
-import { ApiError, fetchAiStatus, fetchAnswers, fetchDefaultResume, fetchProfile, LAST_CAPTURE, type AutofillQuestion } from './popup/api'
+import type { CapturedJob } from './content/types'
+import { ApiError, capture, fetchAiStatus, fetchAnswers, fetchDefaultResume, fetchProfile, LAST_CAPTURE, type AutofillQuestion } from './popup/api'
 import { t } from './popup/i18n'
+import { describe, isComplete, type QuickSaveOutcome } from './quicksave'
 
 /**
  * Runs autofill for a tab. It lives in the service worker, not the popup, because the popup closes
@@ -44,12 +46,12 @@ async function fillFrame(tabId: number, frameId: number, ops: FillOp[]): Promise
   return (r?.result as number | undefined) ?? 0
 }
 
-async function banner(tabId: number, text: string, tone: 'info' | 'ok' | 'warn') {
+async function banner(tabId: number, text: string, tone: 'info' | 'ok' | 'warn', hideAfterMs = 0) {
   await chrome.scripting
     .executeScript({
       target: { tabId, frameIds: [0] },
-      func: (s: string, k: 'info' | 'ok' | 'warn') => window.__hirelaneAutofill?.banner(s, k),
-      args: [text, tone],
+      func: (s: string, k: 'info' | 'ok' | 'warn', ms: number) => window.__hirelaneAutofill?.banner(s, k, ms || undefined),
+      args: [text, tone, hideAfterMs],
     })
     .catch(() => undefined)
 }
@@ -177,4 +179,69 @@ chrome.runtime.onMessage.addListener((msg: { type?: string; tabId?: number }, se
   if (msg?.type !== 'hirelane.autofill' || typeof msg.tabId !== 'number') return false
   void autofill(msg.tabId).then(sendResponse)
   return true // keeps the channel open for the async answer
+})
+
+/** Reads the posting on the tab with the same content script the popup uses. */
+async function readPosting(tabId: number): Promise<CapturedJob | null> {
+  await chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] })
+  const [r] = await chrome.scripting.executeScript({ target: { tabId }, func: () => window.__hirelaneCapture })
+  const value = r?.result as CapturedJob | { error: string } | undefined
+  return value && !('error' in value) ? value : null
+}
+
+async function saveTab(tabId: number): Promise<QuickSaveOutcome> {
+  let job: CapturedJob | null
+  try {
+    job = await readPosting(tabId)
+  } catch {
+    return { kind: 'unreadable' }
+  }
+  if (!isComplete(job)) return { kind: 'incomplete' }
+  try {
+    const result = await capture(job)
+    await chrome.storage.session.set({ [LAST_CAPTURE]: { id: result.application.id, at: Date.now() } }).catch(() => undefined)
+    return { kind: result.created ? 'saved' : 'already', job }
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 401) return { kind: 'signedOut' }
+    return { kind: 'failed', message: e instanceof Error ? e.message : String(e) }
+  }
+}
+
+/** Saves without the popup and reports in the page corner and on the toolbar icon. */
+export async function quickSave(tabId: number): Promise<QuickSaveOutcome> {
+  const outcome = await saveTab(tabId)
+  const notice = describe(outcome)
+  const badge = notice?.badge ?? '!'
+  await chrome.action.setBadgeBackgroundColor({ tabId, color: notice?.tone === 'ok' ? '#1E6B52' : '#C2410C' }).catch(() => undefined)
+  await chrome.action.setBadgeText({ tabId, text: badge }).catch(() => undefined)
+  setTimeout(() => void chrome.action.setBadgeText({ tabId, text: '' }).catch(() => undefined), 4000)
+  if (notice) {
+    await chrome.scripting.executeScript({ target: { tabId, frameIds: [0] }, files: ['autofill.js'] }).catch(() => undefined)
+    // A save notice is a confirmation, not something to act on: let it go away by itself.
+    await banner(tabId, t(notice.key, notice.vars), notice.tone, notice.tone === 'ok' ? 5000 : 8000)
+  }
+  return outcome
+}
+
+const MENU_SAVE = 'hirelane.save'
+const MENU_FILL = 'hirelane.fill'
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({ id: MENU_SAVE, title: t('menuSave'), contexts: ['page', 'selection', 'link'] })
+    chrome.contextMenus.create({ id: MENU_FILL, title: t('menuFill'), contexts: ['page', 'editable'] })
+  })
+})
+
+// Clicking a menu item or pressing a shortcut grants activeTab for that tab, like the popup does.
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (!tab?.id) return
+  if (info.menuItemId === MENU_SAVE) void quickSave(tab.id)
+  else if (info.menuItemId === MENU_FILL) void autofill(tab.id)
+})
+
+chrome.commands.onCommand.addListener((command, tab) => {
+  if (!tab?.id) return
+  if (command === 'save-posting') void quickSave(tab.id)
+  else if (command === 'fill-form') void autofill(tab.id)
 })

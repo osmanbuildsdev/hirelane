@@ -14,6 +14,7 @@ const saveButton = $<HTMLButtonElement>('save')
 const autofillSection = $<HTMLElement>('autofill')
 const fillButton = $<HTMLButtonElement>('fill')
 const openProfile = $<HTMLAnchorElement>('open-profile')
+const tips = $<HTMLElement>('tips')
 const field = (id: string) => $<HTMLInputElement>(id)
 
 let captured: CapturedJob | null = null
@@ -29,6 +30,7 @@ function show(view: 'login' | 'reading' | 'capture' | 'done' | 'none') {
   captureForm.hidden = view !== 'capture'
   done.hidden = view !== 'done'
   autofillSection.hidden = view === 'login' || view === 'reading'
+  tips.hidden = view === 'login' || view === 'reading'
 }
 
 function say(text: string | null, ok = false) {
@@ -155,6 +157,28 @@ signOut.addEventListener('click', async () => {
   say(null)
   show('login')
 })
+
+/** Ways to save without this window, and how to pin it, using the user's real shortcut. */
+async function fillTips() {
+  try {
+    const settings = await chrome.action.getUserSettings()
+    if (!settings.isOnToolbar) {
+      $('tip-pin').textContent = t('tipPin')
+      $('tip-pin').hidden = false
+    }
+  } catch {
+    // Older Chrome: no way to know, so say nothing.
+  }
+  let key = ''
+  try {
+    key = (await chrome.commands.getAll()).find((c) => c.name === 'save-posting')?.shortcut ?? ''
+  } catch {
+    // keep the shortcut-free tip
+  }
+  $('tip-shortcut').textContent = key ? t('tipShortcut', { key }) : t('tipNoShortcut')
+}
+
+void fillTips()
 
 void (async () => {
   const session = await loadSession()

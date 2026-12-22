@@ -8,7 +8,7 @@ declare global {
     __hirelaneAutofill?: {
       scan(): ScanResult
       fill(ops: FillOp[]): number
-      banner(text: string, tone?: 'info' | 'ok' | 'warn'): void
+      banner(text: string, tone?: 'info' | 'ok' | 'warn', hideAfterMs?: number): void
     }
   }
 }
@@ -27,5 +27,5 @@ window.__hirelaneAutofill ??= {
     return { fields: scanForm(document), job }
   },
   fill: (ops) => applyFills(document, ops),
-  banner: (text, tone) => showBanner(document, text, tone),
+  banner: (text, tone, hideAfterMs) => showBanner(document, text, tone, hideAfterMs),
 }

@@ -35,6 +35,16 @@ const en = {
   bannerAiFailed: 'Hirelane filled {n} fields from your profile.\nThe AI could not answer the open questions: {error}',
   bannerNothing: 'Hirelane found nothing it could fill on this page.',
   doneSummary: '{n} fields filled. Check the page before you submit.',
+  menuSave: 'Save this job to Hirelane',
+  menuFill: 'Fill this form with Hirelane',
+  quickSaved: 'Saved to your Hirelane board:\n{job}',
+  quickAlready: 'Already on your Hirelane board:\n{job}',
+  quickIncomplete: "Hirelane couldn't read the role or company on this page. Open the extension to fill them in and save.",
+  quickSignedOut: 'Sign in from the Hirelane extension first.',
+  quickFailed: "Hirelane couldn't save this posting: {error}",
+  tipShortcut: 'Tip: {key} saves a posting without opening this window. You can also right-click the page.',
+  tipNoShortcut: 'Tip: right-click a job page and choose "Save this job to Hirelane". You can set a keyboard shortcut at chrome://extensions/shortcuts.',
+  tipPin: 'Pin Hirelane to the toolbar: click the puzzle piece icon, then the pin next to Hirelane.',
 }
 const tr: typeof en = {
   server: 'Hirelane sunucusu',
@@ -73,6 +83,16 @@ const tr: typeof en = {
   bannerAiFailed: 'Hirelane profilinden {n} alanı doldurdu.\nAI açık sorulara cevap veremedi: {error}',
   bannerNothing: 'Hirelane bu sayfada doldurabileceği bir şey bulamadı.',
   doneSummary: '{n} alan dolduruldu. Göndermeden önce sayfayı kontrol et.',
+  menuSave: "Bu ilanı Hirelane'e kaydet",
+  menuFill: 'Bu formu Hirelane ile doldur',
+  quickSaved: 'Hirelane panona kaydedildi:\n{job}',
+  quickAlready: 'Zaten Hirelane panonda:\n{job}',
+  quickIncomplete: 'Hirelane bu sayfada pozisyonu ya da şirketi okuyamadı. Eklentiyi açıp eksikleri doldur ve kaydet.',
+  quickSignedOut: 'Önce Hirelane eklentisinden giriş yap.',
+  quickFailed: 'Hirelane bu ilanı kaydedemedi: {error}',
+  tipShortcut: 'İpucu: {key} bu pencereyi açmadan ilanı kaydeder. Sayfaya sağ tıklayarak da kaydedebilirsin.',
+  tipNoShortcut: 'İpucu: İlan sayfasına sağ tıklayıp "Bu ilanı Hirelane\'e kaydet"i seç. Klavye kısayolunu chrome://extensions/shortcuts adresinden ayarlayabilirsin.',
+  tipPin: "Hirelane'i araç çubuğuna sabitle: yapboz parçası simgesine, sonra Hirelane'in yanındaki raptiyeye tıkla.",
 }
 
 const dict = chrome.i18n.getUILanguage().startsWith('tr') ? tr : en
