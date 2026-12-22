@@ -130,13 +130,12 @@ export function showBanner(doc: Document, text: string, tone: 'info' | 'ok' | 'w
           font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1c1b19;background:#fff;
           border:1px solid #dad7d0;box-shadow:0 6px 24px rgba(0,0,0,.14)}
         .box.ok{border-color:#a9cbbe}.box.warn{border-color:#e8c98d;background:#fffaf0}
-        .logo{flex:none;width:20px;height:20px;border-radius:5px;background:#1c1b19;color:#fff;
-          display:grid;place-items:center;font-weight:700;font-size:11px}
+        .logo{flex:none;width:20px;height:20px;display:grid}
         p{margin:0;flex:1;white-space:pre-line}
         button{flex:none;border:0;background:none;color:#6b6862;cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
         button:hover{color:#1c1b19}
       </style>
-      <div class="box" role="status"><span class="logo" aria-hidden="true">H</span><p></p>
+      <div class="box" role="status"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16"><path fill="#1E6B52" d="M3.45 0H12.55A3.45 3.45 0 0 1 16 3.45V12.55A3.45 3.45 0 0 1 12.55 16H3.45A3.45 3.45 0 0 1 0 12.55V3.45A3.45 3.45 0 0 1 3.45 0Z"/><path fill="#FAFAF9" d="M3 3H5.55V8.22C7.37 8.04 8.16 5.67 10.45 5.38V3H13V13H10.45V7.78C8.63 7.96 7.84 10.33 5.55 10.62V13H3Z"/></svg></span><p></p>
         <button type="button" aria-label="Close">×</button></div>`
     root.querySelector('button')!.addEventListener('click', () => host!.remove())
     doc.body.append(host)
