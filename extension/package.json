@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts",
+    "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts --mode content && vite build --config vite.content.config.ts --mode autofill && vite build --config vite.content.config.ts --mode background",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "test": "vitest run",

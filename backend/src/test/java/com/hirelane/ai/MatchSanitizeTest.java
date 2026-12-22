@@ -27,6 +27,22 @@ class MatchSanitizeTest {
   }
 
   @Test
+  void dropsMissingSkillsThatAreMatchedOrInTheResume() {
+    var raw =
+        new MatchResponse(
+            70,
+            List.of("Java", "Spring Boot"),
+            List.of("Spring", "Kafka", "REST"),
+            List.of(
+                "Consider adding 'Spring' to highlight your experience.",
+                "Mention the \"Kafka\" consumers you built.",
+                "Show the REST APIs you designed."));
+    var clean = MatchService.sanitize(raw, Set.of(), Set.of("Java", "Kafka"));
+    assertThat(clean.missingKeywords()).containsExactly("REST");
+    assertThat(clean.suggestions()).containsExactly("Show the REST APIs you designed.");
+  }
+
+  @Test
   void fallsBackToParserWhenModelListsAreEmpty() {
     var posting = new LinkedHashSet<>(Arrays.asList("Java", "Kafka", "Docker"));
     var resume = Set.of("Java", "Docker");

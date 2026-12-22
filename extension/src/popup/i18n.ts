@@ -22,6 +22,19 @@ const en = {
   open: 'Open in Hirelane',
   required: 'Role and company are required.',
   signedOut: 'Your session ended. Sign in again.',
+  fillForm: 'Fill this form',
+  filling: 'Filling…',
+  fillHint: 'Fills the application form on this page from your Hirelane profile. You review everything before submitting.',
+  noForm: 'No form fields found on this page.',
+  emptyProfile: 'Your profile is empty. Fill it in on the Profile page in Hirelane first.',
+  openProfile: 'Open profile',
+  bannerFilling: 'Hirelane filled {n} fields from your profile.\nWriting answers to {q} questions with AI…',
+  bannerDone:
+    'Hirelane filled {n} fields.\nGreen: from your profile. Yellow: written by AI for this posting. Orange: weak answer, check it.\nReview everything before you submit.',
+  bannerNoAi: 'Hirelane filled {n} fields from your profile.\n{q} open questions were left for you: AI is turned off on your server.',
+  bannerAiFailed: 'Hirelane filled {n} fields from your profile.\nThe AI could not answer the open questions: {error}',
+  bannerNothing: 'Hirelane found nothing it could fill on this page.',
+  doneSummary: '{n} fields filled. Check the page before you submit.',
 }
 const tr: typeof en = {
   server: 'Hirelane sunucusu',
@@ -47,6 +60,19 @@ const tr: typeof en = {
   open: "Hirelane'de aç",
   required: 'Pozisyon ve şirket zorunlu.',
   signedOut: 'Oturumun sona erdi. Tekrar giriş yap.',
+  fillForm: 'Bu formu doldur',
+  filling: 'Dolduruluyor…',
+  fillHint: 'Bu sayfadaki başvuru formunu Hirelane profilinden doldurur. Göndermeden önce her şeyi sen kontrol edersin.',
+  noForm: 'Bu sayfada form alanı bulunamadı.',
+  emptyProfile: "Profilin boş. Önce Hirelane'deki Profil sayfasını doldur.",
+  openProfile: 'Profili aç',
+  bannerFilling: 'Hirelane profilinden {n} alanı doldurdu.\n{q} soru için AI cevap yazıyor…',
+  bannerDone:
+    'Hirelane {n} alanı doldurdu.\nYeşil: profilinden. Sarı: AI bu ilana göre yazdı. Turuncu: zayıf cevap, kontrol et.\nGöndermeden önce her şeyi gözden geçir.',
+  bannerNoAi: 'Hirelane profilinden {n} alanı doldurdu.\n{q} açık soru sana bırakıldı: sunucunda AI kapalı.',
+  bannerAiFailed: 'Hirelane profilinden {n} alanı doldurdu.\nAI açık sorulara cevap veremedi: {error}',
+  bannerNothing: 'Hirelane bu sayfada doldurabileceği bir şey bulamadı.',
+  doneSummary: '{n} alan dolduruldu. Göndermeden önce sayfayı kontrol et.',
 }
 
 const dict = chrome.i18n.getUILanguage().startsWith('tr') ? tr : en

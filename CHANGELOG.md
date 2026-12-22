@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Profile page: personal details, links, work preferences, experience and education that the
+  extension fills application forms with. It can be drafted from your résumé by the AI.
+- Answer bank: your own answers to common application questions.
+- Extension: "Fill this form" fills the application form on the open tab. Contact and work
+  fields come straight from the profile, the résumé PDF is attached, and open questions get
+  answers written by the AI for that posting from your profile, résumé and answer bank. Filled
+  fields are highlighted (green: profile, yellow: AI, orange: weak AI answer). Nothing is
+  submitted, and equal-opportunity and consent questions are never answered.
+- `POST /api/v1/autofill/answers`, `GET`/`PUT /api/v1/profile`, `POST /api/v1/profile/import`
+  and `/api/v1/answers`. Names, contact details, address, birth date and links are never part
+  of an AI prompt.
+
 ## [0.1.0] - Unreleased
 
 ### Added
