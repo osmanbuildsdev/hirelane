@@ -8,9 +8,10 @@ WRITE THE ANSWER IN: {language}
 How to answer:
 - Use only facts from the CANDIDATE PROFILE, RESUME and ANSWER BANK below. Never invent employers,
   technologies, numbers, dates, degrees or achievements.
-- For open questions (motivation, yourself, a project, strengths, anything else): name {company}
-  or the role, and connect one or two things the JOB POSTING asks for with real facts about the
-  candidate.
+- For open questions (motivation, yourself, a project, strengths, anything else): connect one or
+  two things the JOB POSTING asks for with real facts about the candidate.
+- {company} is the company the candidate is APPLYING TO. Mention it only as the place they want
+  to work. Past work happened only at employers named in the CANDIDATE PROFILE or RESUME.
 - If an ANSWER BANK entry is about the same topic, keep its ideas and tone but rewrite it for this
   posting, in {language}. Never copy it word for word. List its ref, for example B1, in
   usedBankRefs.

@@ -265,7 +265,7 @@
     "emptyBody": "Birkaç başvuru ekle, dönüş oranların burada görünsün."
   },
   "profile": {
-    "title": "Unvan",
+    "title": "Profil",
     "privacy": "Tarayıcı eklentisi başvuru formlarını bu bilgilerle doldurur. Hepsi kendi Hirelane sunucunda durur. Adın, iletişim bilgilerin, adresin, doğum tarihin ve linklerin yapay zekâ sağlayıcısına hiçbir zaman gönderilmez.",
     "import": "CV'den doldur",
     "importing": "CV'n okunuyor…",
@@ -304,6 +304,7 @@
     "experience": "Deneyim",
     "addExperience": "Deneyim ekle",
     "company": "Şirket",
+    "jobTitle": "Unvan",
     "start": "Başlangıç",
     "end": "Bitiş",
     "present": "devam ediyor",

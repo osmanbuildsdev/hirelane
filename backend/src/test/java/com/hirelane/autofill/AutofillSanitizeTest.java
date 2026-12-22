@@ -131,6 +131,39 @@ class AutofillSanitizeTest {
   }
 
   @Test
+  void spotsTheTargetCompanyPresentedAsAPastEmployer() {
+    String mine = "Backend developer at Kestrel Pay. Kafka, PostgreSQL.";
+    assertThat(
+            AutofillService.claimsPastWork(
+                "At Northwind Labs, I led the payment system.", "Northwind Labs", mine))
+        .isTrue();
+    assertThat(
+            AutofillService.claimsPastWork(
+                "I built a Kafka pipeline for Northwind Labs.", "Northwind Labs", mine))
+        .isTrue();
+    assertThat(
+            AutofillService.claimsPastWork(
+                "I want to work at Northwind Labs because I like logistics.",
+                "Northwind Labs",
+                mine))
+        .isFalse();
+    assertThat(
+            AutofillService.claimsPastWork(
+                "At Kestrel Pay, I led the payment system.", "Kestrel Pay", mine))
+        .as("a company the candidate really worked at")
+        .isFalse();
+    assertThat(AutofillService.claimsPastWork("At Acme, I led it.", null, mine)).isFalse();
+  }
+
+  @Test
+  void spotsACopiedBankAnswer() {
+    var bank = List.of("I like product teams.\nThey ship.");
+    assertThat(AutofillService.copiesBank("  i like product teams. They ship. ", bank)).isTrue();
+    assertThat(AutofillService.copiesBank("I like product teams like yours at Acme.", bank))
+        .isFalse();
+  }
+
+  @Test
   void spotsAnEnglishAnswerWrittenInTurkish() {
     assertThat(
             AutofillService.wrongLanguage(

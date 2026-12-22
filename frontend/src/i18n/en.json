@@ -265,7 +265,7 @@
     "emptyBody": "Add a few applications and your response rates appear here."
   },
   "profile": {
-    "title": "Title",
+    "title": "Profile",
     "privacy": "The browser extension fills application forms with these details. They stay on your Hirelane server. Your name, contact details, address, birth date and links are never sent to the AI provider.",
     "import": "Fill from résumé",
     "importing": "Reading your résumé…",
@@ -304,6 +304,7 @@
     "experience": "Experience",
     "addExperience": "Add experience",
     "company": "Company",
+    "jobTitle": "Title",
     "start": "Start",
     "end": "End",
     "present": "present",
