@@ -78,9 +78,15 @@
     "aiLocal": "Runs locally. Résumés and postings stay on your server.",
     "aiCloud": "Résumé and posting text is sent to this provider when you run a match.",
     "extension": "Browser extension",
-    "extensionHint": "In the extension, sign in with this server address:",
+    "extensionHint": "In the extension, enter this server address, then a connection code:",
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "pairConnect": "Connect the extension",
+    "pairNewCode": "New code",
+    "pairInstructions": "Open the Hirelane extension, enter the server address above and this code. It works once.",
+    "pairCodeLabel": "Connection code {{code}}",
+    "pairExpires": "Expires in {{time}}",
+    "pairExpired": "The code expired. Create a new one."
   },
   "errors": {
     "generic": "Something went wrong. Try again.",

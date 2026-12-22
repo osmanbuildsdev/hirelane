@@ -49,4 +49,7 @@ button, .button {
 a.link { font-size: 12px; text-decoration: underline; }
 .tips { margin-top: 12px; padding: 8px 10px; border-radius: 6px; background: var(--canvas); display: flex; flex-direction: column; gap: 4px; }
 .tips .hint { margin: 0; }
+.fields { display: flex; flex-direction: column; gap: 4px; }
+input.code { font-size: 18px; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+.toggle { align-self: center; margin-top: 8px; font-size: 12px; }
 [hidden] { display: none !important; }

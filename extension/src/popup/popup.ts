@@ -1,6 +1,6 @@
 import type { AutofillResult } from '../background'
 import type { CapturedJob } from '../content/types'
-import { ApiError, capture, clearSession, LAST_CAPTURE, lastLogin, loadSession, signIn } from './api'
+import { ApiError, capture, clearSession, LAST_CAPTURE, lastLogin, loadSession, pairWithCode, signIn } from './api'
 import { t } from './i18n'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -71,14 +71,37 @@ async function startCapture() {
   ;(captured.title ? field('company') : field('title')).focus()
 }
 
+const signInButton = $<HTMLButtonElement>('sign-in')
+const toggleLogin = $<HTMLButtonElement>('toggle-login')
+let usePassword = false
+
+/** A connection code is the default; email and password stay one click away. */
+function setLoginMode(password: boolean) {
+  usePassword = password
+  $('code-fields').hidden = password
+  $('password-fields').hidden = !password
+  signInButton.textContent = t(password ? 'signIn' : 'connect')
+  toggleLogin.textContent = t(password ? 'useCode' : 'usePassword')
+}
+setLoginMode(false)
+
+toggleLogin.addEventListener('click', () => {
+  setLoginMode(!usePassword)
+  say(null)
+  ;(usePassword ? field('email') : field('code')).focus()
+})
+
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault()
   say(null)
-  const button = loginForm.querySelector('button')!
+  const button = signInButton
+  if (!usePassword && field('code').value.replace(/[\s-]/g, '').length !== 6) return say(t('codeLength'))
   button.disabled = true
   try {
-    await signIn(field('server').value, field('email').value.trim(), field('password').value)
+    if (usePassword) await signIn(field('server').value, field('email').value.trim(), field('password').value)
+    else await pairWithCode(field('server').value, field('code').value)
     field('password').value = ''
+    field('code').value = ''
     signOut.hidden = false
     await startCapture()
   } catch (err) {
@@ -190,6 +213,6 @@ void (async () => {
     field('server').value = last?.server.replace(/^https?:\/\//, '') ?? 'localhost:3000'
     field('email').value = last?.email ?? ''
     show('login')
-    ;(last ? field('password') : field('server')).focus()
+    ;(last ? field('code') : field('server')).focus()
   }
 })()

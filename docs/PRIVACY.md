@@ -21,7 +21,8 @@ reads password fields and never submits a form: you review the page and submit i
 ## What it stores and sends
 
 - It stores your Hirelane server address, email and session tokens in the browser's local
-  extension storage. Your password is not stored.
+  extension storage. Your password is not stored. When you connect with a code from Hirelane's
+  settings, you never type the password into the extension at all.
 - When you press "Save to Hirelane" it sends the posting details, after you have reviewed them,
   to your Hirelane server only. With the right-click menu or the keyboard shortcut it sends them
   without the review step, and shows what it saved in a notice on the page.

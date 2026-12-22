@@ -211,8 +211,12 @@ cd extension && npm ci && npm run build
 ```
 
 Chrome'da `chrome://extensions` sayfasını aç, **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'yi
-seç ve `extension/dist` klasörünü göster. Hirelane'i açtığın adresle giriş yap, örneğin
-`localhost:3000`.
+seç ve `extension/dist` klasörünü göster.
+
+Bağlamak için Hirelane'de **Ayarlar**'ı aç ve **Eklentiyi bağla**'ya tıkla. Eklentide Hirelane'i
+açtığın adresi (örneğin `localhost:3000`) ve 6 haneli kodu gir. Kod bir kez çalışır ve 10 dakika
+sonra geçersiz olur; böylece şifreni eklentiye hiç yazmazsın. İstersen e-posta ve şifreyle giriş
+de duruyor.
 
 Eklenti bir sayfayı sadece butonlarından birine tıkladığında okur ve sadece senin Hirelane
 sunucunla konuşur. Başka sitelere erişim izni istemez: sunucun onu CORS üzerinden kabul eder.
@@ -352,6 +356,8 @@ biçimindedir. OpenAPI belgesi `/api/v1/openapi`, Swagger UI ise `/api/docs` adr
 | GET | `/ai/status` | Yapay zekâ açık mı, hangi sağlayıcı ve model |
 | POST | `/applications/{id}/match` | CV ve ilan eşleştirmesi (önbellekli) |
 | GET | `/applications/{id}/match/latest` | Son sonuç ya da 204 |
+| POST | `/extension/pairing-codes` | Eklentiyi bağlayan tek kullanımlık kod (10 dakika) |
+| POST | `/extension/pair` | Eklentinin kullandığı uç: kodu token'larla değiştirir |
 | POST | `/capture` | Eklentinin kullandığı uç: ilanı kaydeder, asla iki kez değil |
 | GET | `/stats/overview?days=` | Gönderilen, dönüş oranı, mülakat, teklif, medyan yanıt süresi |
 | GET | `/stats/sources?days=` | Kaynağa göre dönüş oranı |
@@ -367,6 +373,7 @@ biçimindedir. OpenAPI belgesi `/api/v1/openapi`, Swagger UI ise `/api/docs` adr
 - Parolalar BCrypt (maliyet 12) ile özetlenir.
 - Yenileme token'ları SHA-256 özeti olarak saklanır ve her kullanımda yenilenir. Eski bir yenileme token'ı tekrar kullanılırsa o kullanıcının tüm oturumları iptal edilir.
 - Giriş yanıtları, bilinmeyen e-posta ile yanlış parola için birebir aynıdır.
+- Eklenti bağlantı kodları SHA-256 özeti olarak saklanır, bir kez çalışır, 10 dakikada geçersiz olur, yeni kod eskisinin yerini alır ve adres başına hız sınırına tabidir.
 - Her sorgu oturum açmış kullanıcıyla sınırlıdır. Başka bir kullanıcının başvuru kimliği, var olmayan bir kimlikle tamamen aynı davranır (404); entegrasyon testleri bunu her uç nokta için kontrol eder.
 - Pano taşımaları kullanıcı başına bir PostgreSQL advisory kilidiyle çalışır; böylece iki sekmede aynı anda sürükleme kart sırasını bozamaz.
 - Yüklenen dosyalar adına ya da bildirilen türüne göre değil, içeriğine (PDF imzası) göre kontrol edilir, 5 MB ile sınırlıdır ve üretilen adlarla saklanır.

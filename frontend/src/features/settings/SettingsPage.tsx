@@ -10,6 +10,7 @@ import { useAiStatus } from '@/features/ai/api'
 import { updateSettings, type Me } from '@/features/auth/api'
 import { useMe } from '@/features/auth/useMe'
 import { setLanguage } from '@/i18n'
+import { ConnectExtension } from './ConnectExtension'
 
 function SettingsForm({ me }: { me: Me }) {
   const { t } = useTranslation()
@@ -115,6 +116,7 @@ function ServerInfo() {
             {copied ? t('settings.copied') : t('settings.copy')}
           </Button>
         </div>
+        <ConnectExtension />
       </section>
     </div>
   )
