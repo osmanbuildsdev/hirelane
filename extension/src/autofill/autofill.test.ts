@@ -201,3 +201,16 @@ describe('applyFills', () => {
     expect(scanForm(doc)).toHaveLength(1)
   })
 })
+
+describe('showBanner auto-hide', () => {
+  it('removes a timed notice and keeps an untimed one', async () => {
+    const doc = page('<p>x</p>')
+    showBanner(doc, 'saved', 'ok', 20)
+    expect(doc.getElementById('hirelane-banner')).not.toBeNull()
+    await new Promise((r) => setTimeout(r, 40))
+    expect(doc.getElementById('hirelane-banner')).toBeNull()
+    showBanner(doc, 'check the form', 'ok')
+    await new Promise((r) => setTimeout(r, 40))
+    expect(doc.getElementById('hirelane-banner')).not.toBeNull()
+  })
+})

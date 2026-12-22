@@ -47,4 +47,6 @@ button, .button {
 .secondary:hover { background: var(--canvas); }
 .secondary:disabled { opacity: 0.6; cursor: default; }
 a.link { font-size: 12px; text-decoration: underline; }
+.tips { margin-top: 12px; padding: 8px 10px; border-radius: 6px; background: var(--canvas); display: flex; flex-direction: column; gap: 4px; }
+.tips .hint { margin: 0; }
 [hidden] { display: none !important; }

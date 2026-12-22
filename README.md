@@ -183,6 +183,12 @@ The Chrome extension (Manifest V3) does two things:
 - **Fill this form** fills the application form on the open tab, as described
   [above](#fill-application-forms).
 
+You don't have to open the popup for either. Press **Alt+Shift+S** to save the posting on the
+open tab (Hirelane confirms in a small notice on the page), **Alt+Shift+F** to fill a form, or
+right-click the page and choose *Save this job to Hirelane*. Change the shortcuts at
+`chrome://extensions/shortcuts`. To keep the icon in view, pin Hirelane from the puzzle piece
+menu in the toolbar.
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/02-capture.svg" />
   <img src="docs/readme/hirelane/en/02-capture.svg" alt="On a Northwind Labs job posting, the extension shows the role, company and location, and Save to Hirelane adds it to your board." width="100%" />

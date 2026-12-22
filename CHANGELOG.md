@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Extension: save a posting without opening the popup, with the Alt+Shift+S shortcut or the
+  right-click menu; a notice on the page and a badge on the icon confirm it. Alt+Shift+F and the
+  right-click menu also fill forms. The popup suggests pinning the extension and shows the
+  current shortcut.
+
 - Profile page: personal details, links, work preferences, experience and education that the
   extension fills application forms with. It can be drafted from your résumé by the AI.
 - Answer bank: your own answers to common application questions.

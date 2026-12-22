@@ -30,7 +30,10 @@ Submit early: review can take several days.
 ## Permission justifications
 
 - `activeTab`: read the posting on the current tab when the user clicks the extension, and fill
-  the application form on that tab when the user clicks "Fill this form".
+  the application form on that tab when the user clicks "Fill this form". The right-click menu
+  items and keyboard shortcuts grant the same one-tab access.
+- `contextMenus`: two right-click items, "Save this job to Hirelane" and "Fill this form with
+  Hirelane", so users can act without opening the popup.
 - `scripting`: run the reader script in that tab at that moment.
 - `storage`: keep the server address and session.
 - No host permissions: the Hirelane server allows the extension through CORS.
