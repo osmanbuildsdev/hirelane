@@ -72,6 +72,30 @@ describe('LinkedIn', () => {
   })
 })
 
+describe('LinkedIn without known class names', () => {
+  it('falls back to the tab title, the /company/ link and #job-details', () => {
+    const doc = page(`
+      <head><title>(3) Backend Engineer | Kestrel Pay | LinkedIn</title></head>
+      <body><main>
+        <div class="x1a2b3"><a href="/company/kestrel-pay/life/">Kestrel Pay</a></div>
+        <div id="job-details"><span>We build payments with Java.</span></div>
+      </main></body>`)
+    const job = extractJob(doc, 'https://www.linkedin.com/jobs/search/?currentJobId=555&keywords=java')
+    expect(job).toMatchObject({
+      url: 'https://www.linkedin.com/jobs/view/555/',
+      title: 'Backend Engineer',
+      companyName: 'Kestrel Pay',
+      description: 'We build payments with Java.',
+    })
+  })
+
+  it('ignores search-page tab titles', async () => {
+    const { fromTabTitle } = await import('./parsers/linkedin')
+    expect(fromTabTitle('Java jobs in Istanbul | LinkedIn')).toEqual({})
+    expect(fromTabTitle('(12+) Data Engineer | Atlas | LinkedIn')).toEqual({ title: 'Data Engineer', companyName: 'Atlas' })
+  })
+})
+
 describe('Kariyer.net', () => {
   it('fills gaps from the page when JSON-LD is missing', () => {
     const doc = page(`
