@@ -45,6 +45,12 @@ const en = {
   tipShortcut: 'Tip: {key} saves a posting without opening this window. You can also right-click the page.',
   tipNoShortcut: 'Tip: right-click a job page and choose "Save this job to Hirelane". You can set a keyboard shortcut at chrome://extensions/shortcuts.',
   tipPin: 'Pin Hirelane to the toolbar: click the puzzle piece icon, then the pin next to Hirelane.',
+  code: 'Connection code',
+  codeHint: 'In Hirelane, open Settings and click "Connect the extension".',
+  codeLength: 'Enter the 6-digit code from Hirelane.',
+  connect: 'Connect',
+  usePassword: 'Sign in with email and password instead',
+  useCode: 'Use a connection code instead',
 }
 const tr: typeof en = {
   server: 'Hirelane sunucusu',
@@ -93,6 +99,12 @@ const tr: typeof en = {
   tipShortcut: 'İpucu: {key} bu pencereyi açmadan ilanı kaydeder. Sayfaya sağ tıklayarak da kaydedebilirsin.',
   tipNoShortcut: 'İpucu: İlan sayfasına sağ tıklayıp "Bu ilanı Hirelane\'e kaydet"i seç. Klavye kısayolunu chrome://extensions/shortcuts adresinden ayarlayabilirsin.',
   tipPin: "Hirelane'i araç çubuğuna sabitle: yapboz parçası simgesine, sonra Hirelane'in yanındaki raptiyeye tıkla.",
+  code: 'Bağlantı kodu',
+  codeHint: 'Hirelane\'de Ayarlar\'ı aç ve "Eklentiyi bağla"ya tıkla.',
+  codeLength: "Hirelane'deki 6 haneli kodu gir.",
+  connect: 'Bağlan',
+  usePassword: 'Bunun yerine e-posta ve şifreyle giriş yap',
+  useCode: 'Bunun yerine bağlantı koduyla bağlan',
 }
 
 const dict = chrome.i18n.getUILanguage().startsWith('tr') ? tr : en

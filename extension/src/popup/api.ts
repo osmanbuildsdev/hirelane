@@ -84,6 +84,22 @@ export async function signIn(serverInput: string, email: string, password: strin
   return session
 }
 
+/** Signs in with a one-time code from Hirelane's settings page, so no password is typed here. */
+export async function pairWithCode(serverInput: string, code: string): Promise<Session> {
+  const server = normalizeServer(serverInput)
+  const res = await fetch(`${server}/api/v1/extension/pair`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: code.trim() }),
+  })
+  if (!res.ok) throw await problem(res)
+  const body = (await res.json()) as Tokens & { email: string }
+  await chrome.storage.local.set({ [LAST]: { server, email: body.email } })
+  const session = { server, email: body.email, accessToken: body.accessToken, refreshToken: body.refreshToken }
+  await saveSession(session)
+  return session
+}
+
 async function refresh(s: Session): Promise<Session | null> {
   const res = await fetch(`${s.server}/api/v1/auth/refresh`, {
     method: 'POST',
