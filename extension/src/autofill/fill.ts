@@ -116,7 +116,13 @@ export function applyFills(doc: Document, ops: FillOp[]): number {
 }
 
 /** A small notice in the page corner, in its own shadow root so page styles cannot break it. */
-export function showBanner(doc: Document, text: string, tone: 'info' | 'ok' | 'warn' = 'info') {
+let hideTimer: ReturnType<typeof setTimeout> | undefined
+
+/**
+ * @param hideAfterMs remove the notice after this long; without it the notice stays until closed,
+ *   which is right for autofill, where the user must read it before submitting
+ */
+export function showBanner(doc: Document, text: string, tone: 'info' | 'ok' | 'warn' = 'info', hideAfterMs?: number) {
   let host = doc.getElementById('hirelane-banner')
   if (!host) {
     host = doc.createElement('div')
@@ -143,4 +149,9 @@ export function showBanner(doc: Document, text: string, tone: 'info' | 'ok' | 'w
   const root = host.shadowRoot!
   root.querySelector('.box')!.className = `box ${tone}`
   root.querySelector('p')!.textContent = text
+  clearTimeout(hideTimer)
+  if (hideAfterMs) {
+    const shown = host
+    hideTimer = setTimeout(() => shown.remove(), hideAfterMs)
+  }
 }

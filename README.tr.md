@@ -186,6 +186,12 @@ Chrome eklentisi (Manifest V3) iki iş yapar. Eklenti arayüzü tarayıcının d
 - **Bu formu doldur** (*Fill this form*), açık sekmedeki başvuru formunu
   [yukarıda](#başvuru-formlarını-doldur) anlatıldığı gibi doldurur.
 
+İkisi için de pencereyi açman gerekmez. Açık sekmedeki ilanı kaydetmek için **Alt+Shift+S**'ye bas
+(Hirelane sayfada küçük bir bildirimle onaylar), formu doldurmak için **Alt+Shift+F**'ye bas ya da
+sayfaya sağ tıklayıp *Bu ilanı Hirelane'e kaydet*'i seç. Kısayolları `chrome://extensions/shortcuts`
+adresinden değiştirebilirsin. Simgeyi hep görünür tutmak için araç çubuğundaki yapboz parçası
+menüsünden Hirelane'i sabitle.
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/02-capture.svg" />
   <img src="docs/readme/hirelane/tr/02-capture.svg" alt="Northwind Labs'in bir iş ilanında eklenti pozisyonu, şirketi ve konumu gösterir; Hirelane'e kaydet ilanı panona ekler." width="100%" />
