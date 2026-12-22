@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Connect the extension with a one-time code from Settings → Connect the extension instead of
+  typing a password into it. Codes are 6 digits, work once and expire after 10 minutes.
 - Extension: save a posting without opening the popup, with the Alt+Shift+S shortcut or the
   right-click menu; a notice on the page and a badge on the icon confirm it. Alt+Shift+F and the
   right-click menu also fill forms. The popup suggests pinning the extension and shows the
