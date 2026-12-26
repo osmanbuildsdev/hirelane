@@ -4,9 +4,9 @@ import { defineConfig } from 'vite'
 // Scripts that must be one self-contained classic file each: chrome.scripting.executeScript
 // cannot load ES modules, and a classic service worker cannot either. One build per --mode.
 const ENTRIES: Record<string, { entry: string; name: string }> = {
-  content: { entry: 'src/content/index.ts', name: 'HirelaneContent' },
-  autofill: { entry: 'src/autofill/index.ts', name: 'HirelaneAutofill' },
-  background: { entry: 'src/background.ts', name: 'HirelaneBackground' },
+  content: { entry: 'src/content/index.ts', name: 'HirePerchContent' },
+  autofill: { entry: 'src/autofill/index.ts', name: 'HirePerchAutofill' },
+  background: { entry: 'src/background.ts', name: 'HirePerchBackground' },
 }
 
 export default defineConfig(({ mode }) => {

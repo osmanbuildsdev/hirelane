@@ -14,11 +14,23 @@ export class ApiError extends Error {
   }
 }
 
-const KEY = 'hirelane.session'
+const KEY = 'hireperch.session'
+const OLD_KEY = 'hirelane.session'
+
+/** Reads a value, first moving it from the key it had when the extension was called Hirelane. */
+export async function readMoved<T>(oldKey: string, key: string): Promise<T | undefined> {
+  const data = await chrome.storage.local.get([oldKey, key])
+  const old = data[oldKey] as T | undefined
+  const value = (data[key] as T | undefined) ?? old
+  if (old !== undefined) {
+    await chrome.storage.local.set({ [key]: value })
+    await chrome.storage.local.remove(oldKey)
+  }
+  return value
+}
 
 export async function loadSession(): Promise<Session | null> {
-  const data = await chrome.storage.local.get(KEY)
-  return (data[KEY] as Session | undefined) ?? null
+  return (await readMoved<Session>(OLD_KEY, KEY)) ?? null
 }
 
 async function saveSession(s: Session) {
@@ -54,15 +66,15 @@ async function problem(res: Response): Promise<ApiError> {
   }
 }
 
-const LAST = 'hirelane.last'
+const LAST = 'hireperch.last'
+const OLD_LAST = 'hirelane.last'
 
 /** chrome.storage.session key: the application saved last, so a form on another site can use its posting. */
-export const LAST_CAPTURE = 'hirelane.lastCapture'
+export const LAST_CAPTURE = 'hireperch.lastCapture'
 
 /** Server and email from the last sign-in, to prefill the form. */
 export async function lastLogin(): Promise<{ server: string; email: string } | null> {
-  const data = await chrome.storage.local.get(LAST)
-  return (data[LAST] as { server: string; email: string } | undefined) ?? null
+  return (await readMoved<{ server: string; email: string }>(OLD_LAST, LAST)) ?? null
 }
 
 /**
@@ -84,7 +96,7 @@ export async function signIn(serverInput: string, email: string, password: strin
   return session
 }
 
-/** Signs in with a one-time code from Hirelane's settings page, so no password is typed here. */
+/** Signs in with a one-time code from HirePerch's settings page, so no password is typed here. */
 export async function pairWithCode(serverInput: string, code: string): Promise<Session> {
   const server = normalizeServer(serverInput)
   const res = await fetch(`${server}/api/v1/extension/pair`, {
