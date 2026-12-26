@@ -3,8 +3,8 @@
 [English](README.md) · **Türkçe**
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/01-hirelane.svg" />
-  <img src="docs/readme/hirelane/tr/01-hirelane.svg" alt="Hirelane: iş arayışın tek bir hatta. Her başvuruyu kaydedilen ilandan teklife kadar takip eden, kendi sunucunda çalışan bir uygulama." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/01-hireperch.svg" />
+  <img src="docs/readme/hireperch/tr/01-hireperch.svg" alt="HirePerch: iş arayışın tek bir yerde. Her başvuruyu kaydedilen ilandan teklife kadar takip eden, kendi sunucunda çalışan bir uygulama." width="100%" />
 </picture>
 
 Kendi sunucunda çalışan, açık kaynak bir iş başvurusu takip uygulaması. İlanları herhangi bir iş
@@ -12,7 +12,7 @@ sitesinden kaydet, her başvuruyu tek bir panoda takip et ve başvuru formların
 eklentisiyle kendi profilinden doldur. Yapay zekâ özellikleri isteğe bağlı ve Ollama ile kendi
 bilgisayarında çalışabilir.
 
-[![CI](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml/badge.svg)](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml)
+[![CI](https://github.com/osmanbuildsdev/hireperch/actions/workflows/ci.yml/badge.svg)](https://github.com/osmanbuildsdev/hireperch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E6B52.svg)](LICENSE)
 ![Java 21](https://img.shields.io/badge/Java-21-1E6B52?logo=openjdk&logoColor=white)
 ![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4.1-1E6B52?logo=springboot&logoColor=white)
@@ -25,7 +25,7 @@ bilgisayarında çalışabilir.
 
 > Durum: v0.1. Geri bildirim ve hata bildirimlerine açığız.
 
-## Neden Hirelane?
+## Neden HirePerch?
 
 LinkedIn, Kariyer.net, şirket kariyer sayfaları ve referanslar arasında iş aramak çabuk karışır:
 Hangi pozisyona hangi CV ile başvurdun, kim hiç dönmedi? Barındırılan takip araçları bunu çözüyor,
@@ -40,8 +40,8 @@ ama iş arama sürecini kendi sunucularında tutuyor ve işe yarayan kısımlar 
   yapay zekâya gönderilmez.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/09-private.svg" />
-  <img src="docs/readme/hirelane/tr/09-private.svg" alt="İletişim bilgileri profilden doğrudan form alanlarına gider, cevap bankası ise yapay zekâya. Bu örnekte yapay zekâ yerel bir Ollama modeli." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/09-private.svg" />
+  <img src="docs/readme/hireperch/tr/09-private.svg" alt="İletişim bilgileri profilden doğrudan form alanlarına gider, cevap bankası ise yapay zekâya. Bu örnekte yapay zekâ yerel bir Ollama modeli." width="100%" />
 </picture>
 
 ## Özellikler
@@ -53,18 +53,18 @@ filtreleri olan, sıralanabilir tablo görünümüne geç. Her başvurunun kendi
 gönderdiğin CV ve ilanla yapay zekâ eşleştirme skoru vardır.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/03-board.svg" />
-  <img src="docs/readme/hirelane/tr/03-board.svg" alt="Hirelane panosunda bir kartı Kaydedildi'den Başvuruldu, Mülakat ve Teklif aşamalarına sen sürüklersin. Notları, CV'si ve zaman çizelgesi kartla birlikte kalır." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/03-board.svg" />
+  <img src="docs/readme/hireperch/tr/03-board.svg" alt="HirePerch panosunda bir kartı Kaydedildi'den Başvuruldu, Mülakat ve Teklif aşamalarına sen sürüklersin. Notları, CV'si ve zaman çizelgesi kartla birlikte kalır." width="100%" />
 </picture>
 
 <details>
 <summary>Ekran görüntüsü: demo verileriyle pano (arayüz İngilizce)</summary>
 
-<img src="docs/screenshots/board.png" alt="Kaydedildi, Başvuruldu, Mülakat ve Teklif sütunlarında başvurular olan Hirelane panosu" width="900">
+<img src="docs/screenshots/board.png" alt="Kaydedildi, Başvuruldu, Mülakat ve Teklif sütunlarında başvurular olan HirePerch panosu" width="900">
 
 </details>
 
-<img src="docs/screenshots/application.png" alt="Başvuru detay paneli: 70 CV eşleştirme skoru, eşleşen ve eksik beceriler" width="900">
+<img src="docs/screenshots/application.png" alt="Başvuru detay paneli: 70 CV eşleştirme skoru, eşleşen beceriler ve bir öneri" width="900">
 
 ### Neyin işe yaradığını gör
 
@@ -72,8 +72,8 @@ Gösterge paneli dönüş oranını, şirketlerin ne kadar sürede yanıt verdi�
 aşamaya kadar ilerlediğini ve hangi kaynakların gerçekten dönüş yaptığını gösterir.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/08-insights.svg" />
-  <img src="docs/readme/hirelane/tr/08-insights.svg" alt="Demo gösterge panelinden rakamlar: 20 başvuru, 10 yanıt (%50), 5 mülakat ve 8 günlük medyan yanıt süresi." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/08-insights.svg" />
+  <img src="docs/readme/hireperch/tr/08-insights.svg" alt="Demo gösterge panelinden rakamlar: 20 başvuru, 10 yanıt (%50), 5 mülakat ve 8 günlük medyan yanıt süresi." width="100%" />
 </picture>
 
 <details>
@@ -88,8 +88,8 @@ Ayarlar'daki **Takip hatırlatması** seçeneğinden belirlersin (varsayılan 7 
 verirsin: hatırlatmayı tamamlandı olarak işaretle, ertele ya da kapat.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/07-reminders.svg" />
-  <img src="docs/readme/hirelane/tr/07-reminders.svg" alt="Örnek takip hatırlatması: Tandem Bank, Java Developer başvurusuna 28 gündür yanıt vermedi." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/07-reminders.svg" />
+  <img src="docs/readme/hireperch/tr/07-reminders.svg" alt="Örnek takip hatırlatması: Tandem Bank, Java Developer başvurusuna 28 gündür yanıt vermedi." width="100%" />
 </picture>
 
 ### Başvuru formlarını doldur
@@ -99,20 +99,20 @@ ve CV PDF'in doğrudan profilinden gelir. "Neden burada çalışmak istiyorsun?"
 yapay zekâ o ilana göre; profilini, CV'ni ve kendi cevaplarını kullanarak yazar.
 
 Doldurulan her alan renkle işaretlenir: **yeşil** profilinden geldi, **sarı** yapay zekâ yazdı,
-**turuncu** ikinci kez bakmaya değer zayıf bir cevap. Hirelane formu asla göndermez, senin yazdığın
+**turuncu** ikinci kez bakmaya değer zayıf bir cevap. HirePerch formu asla göndermez, senin yazdığın
 bir şeyin üzerine asla yazmaz ve bazı soruları bilerek sana bırakır: ilanı nereden duyduğun,
 çalışma izni, vize ve sponsorluk, fırsat eşitliği anketleri ve onay kutuları. İşaretli alanları
 kontrol et, boş kalanları kendin cevapla, sonra gönder.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/05-form.svg" />
-  <img src="docs/readme/hirelane/tr/05-form.svg" alt="Bu formu doldur, profil bilgilerini ve CV'yi forma, yapay zekâ taslağını açık soruya yazar. Bizi nereden duydunuz ve çalışma izni soruları boş kalır; Gönder'e sen basarsın." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/05-form.svg" />
+  <img src="docs/readme/hireperch/tr/05-form.svg" alt="Bu formu doldur, profil bilgilerini ve CV'yi forma, yapay zekâ taslağını açık soruya yazar. Bizi nereden duydunuz ve çalışma izni soruları boş kalır; Gönder'e sen basarsın." width="100%" />
 </picture>
 
 <details>
 <summary>Ekran görüntüsü: eklentinin doldurduğu bir form (arayüz İngilizce)</summary>
 
-<img src="docs/screenshots/extension-autofill.png" alt="Hirelane'in doldurduğu başvuru formu: iletişim alanları yeşil, yapay zekâ cevapları sarı; 'How did you hear about us' ve çalışma izni boş" width="900">
+<img src="docs/screenshots/extension-autofill.png" alt="HirePerch'in doldurduğu başvuru formu: iletişim alanları yeşil, yapay zekâ cevapları sarı; 'How did you hear about us' ve çalışma izni boş" width="900">
 
 </details>
 
@@ -123,8 +123,8 @@ Bilgilerini bir kez yaz ya da yapay zekânın CV'nden bir taslak hazırlamasına
 yapay zekâ bu cevapların fikrini ve üslubunu korur ve her ilan için yeniden yazar.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/06-answers.svg" />
-  <img src="docs/readme/hirelane/tr/06-answers.svg" alt="Neden burada çalışmak istiyorsun sorusuna kayıtlı bir cevap, Kestrel Pay'e uyarlanmış bir yapay zekâ taslağına dönüşür ve kullanmadan önce gözden geçirmen için işaretlenir." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/06-answers.svg" />
+  <img src="docs/readme/hireperch/tr/06-answers.svg" alt="Neden burada çalışmak istiyorsun sorusuna kayıtlı bir cevap, Kestrel Pay'e uyarlanmış bir yapay zekâ taslağına dönüşür ve kullanmadan önce gözden geçirmen için işaretlenir." width="100%" />
 </picture>
 
 <details>
@@ -147,8 +147,8 @@ OpenAPI belgeleriyle bir [REST API](#api).
 [Docker](https://docs.docker.com/get-docker/) gerekli.
 
 ```bash
-git clone https://github.com/osmanbuildsdev/hirelane.git && cd hirelane
-cp .env.example .env        # set POSTGRES_PASSWORD and HIRELANE_JWT_SECRET (openssl rand -base64 48)
+git clone https://github.com/osmanbuildsdev/hireperch.git && cd hireperch
+cp .env.example .env        # set POSTGRES_PASSWORD and HIREPERCH_JWT_SECRET (openssl rand -base64 48)
 docker compose up -d --build
 ```
 
@@ -156,15 +156,15 @@ docker compose up -d --build
 yayınlandığında `--build` olmadan hazır imajları da kullanabilirsin.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/10-compose.svg" />
-  <img src="docs/readme/hirelane/tr/10-compose.svg" alt="docker compose up -d --build komutu PostgreSQL'i, Spring Boot API'sini ve React web uygulamasını başlatır; ardından localhost:3000 adresini aç." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/10-compose.svg" />
+  <img src="docs/readme/hireperch/tr/10-compose.svg" alt="docker compose up -d --build komutu PostgreSQL'i, Spring Boot API'sini ve React web uygulamasını başlatır; ardından localhost:3000 adresini aç." width="100%" />
 </picture>
 
-**Önce göz atmak mı istiyorsun?** `.env` dosyasında `HIRELANE_DEMO=true` ayarla ve 25 örnek başvuruyu
-görmek için `demo@hirelane.dev` / `hirelane-demo` ile giriş yap. Demo ayarını gerçek bir sunucuda asla
+**Önce göz atmak mı istiyorsun?** `.env` dosyasında `HIREPERCH_DEMO=true` ayarla ve 25 örnek başvuruyu
+görmek için `demo@hireperch.dev` / `hireperch-demo` ile giriş yap. Demo ayarını gerçek bir sunucuda asla
 kullanma.
 
-**Yerel yapay zekâ ile:** `.env` dosyasında `HIRELANE_AI_PROVIDER=ollama` ayarla, sonra
+**Yerel yapay zekâ ile:** `.env` dosyasında `HIREPERCH_AI_PROVIDER=ollama` ayarla, sonra
 `docker compose --profile ai up -d --build` komutunu çalıştır. İlk açılış modeli indirir; daha küçük
 modeller için [Yapay zekâ](#yapay-zekâ) bölümüne bak.
 
@@ -172,35 +172,60 @@ Güncellemek için: `git pull && docker compose up -d --build`. Verilerin `pgdat
 birimlerinde (volume) durur. Yedek almak için:
 
 ```bash
-docker compose exec postgres pg_dump -U hirelane hirelane > backup.sql
+docker compose exec postgres pg_dump -U hireperch hireperch > backup.sql
 ```
+
+### Hirelane'den geçiş
+
+HirePerch'in eski adı Hirelane'di. Docker, volume adlarını proje adından türetir; bu yüzden
+güncellemeden **önce** eskileri kullanmaya devam etmesini söyle. Verin olduğu yerde kalır:
+
+1. Yedek al: `docker compose exec postgres pg_dump -U hirelane hirelane > backup.sql`
+2. Eski container'ları `docker compose down` ile durdur. `-v` ekleme, volume'ları siler.
+3. `.env` dosyasına şu satırları ekle, varsa bırak. Farklı `POSTGRES_*` değerleri kullandıysan
+   kendi değerlerini koru:
+
+   ```bash
+   COMPOSE_PROJECT_NAME=hirelane   # hirelane_pgdata ve hirelane_uploads volume'larını korur
+   POSTGRES_DB=hirelane
+   POSTGRES_USER=hirelane
+   ```
+4. `.env` içindeki bütün `HIRELANE_*` değişkenlerini `HIREPERCH_*` yap, değerleri aynı kalsın. Eski
+   adlar bir sürüm daha çalışır ve backend logunda uyarı verir.
+5. `git pull && docker compose up -d --build` komutunu çalıştır.
+
+Güncellemeden sonra uygulama boş açılırsa 3. adım atlanmıştır. Hiçbir şey kaybolmaz:
+`docker compose down` çalıştır, `.env` dosyasını düzelt ve yeniden başlat. `docker-compose.dev.yml`
+ile yerel geliştirmede `docker compose -p hirelane-dev -f docker-compose.dev.yml up -d` çalıştır ve
+backend'i `HIREPERCH_DB_URL=jdbc:postgresql://localhost:5432/hirelane`, `HIREPERCH_DB_USER=hirelane`
+ve `HIREPERCH_DB_PASSWORD=hirelane` ile başlat.
 
 ## Tarayıcı eklentisi
 
 Chrome eklentisi (Manifest V3) iki iş yapar. Eklenti arayüzü tarayıcının diline göre Türkçe ya da
 İngilizce görünür.
 
-- **Hirelane'e kaydet** (*Save to Hirelane*), açık sekmedeki iş ilanını (pozisyon, şirket, konum,
+- **HirePerch'e kaydet** (*Save to HirePerch*), açık sekmedeki iş ilanını (pozisyon, şirket, konum,
   açıklama) okur ve panona ekler. Aynı ilanı ikinci kez kaydetmek bir şey değiştirmez. Her sitede
   schema.org JSON-LD verisini okur; LinkedIn ve Kariyer.net için özel ayrıştırıcıları vardır.
 - **Bu formu doldur** (*Fill this form*), açık sekmedeki başvuru formunu
   [yukarıda](#başvuru-formlarını-doldur) anlatıldığı gibi doldurur.
 
 İkisi için de pencereyi açman gerekmez. Açık sekmedeki ilanı kaydetmek için **Alt+Shift+S**'ye bas
-(Hirelane sayfada küçük bir bildirimle onaylar), formu doldurmak için **Alt+Shift+F**'ye bas ya da
-sayfaya sağ tıklayıp *Bu ilanı Hirelane'e kaydet*'i seç. Kısayolları `chrome://extensions/shortcuts`
+(HirePerch sayfada küçük bir bildirimle onaylar), formu doldurmak için **Alt+Shift+F**'ye bas ya da
+sayfaya sağ tıklayıp *Bu ilanı HirePerch'e kaydet*'i seç. Kısayolları `chrome://extensions/shortcuts`
 adresinden değiştirebilirsin. Simgeyi hep görünür tutmak için araç çubuğundaki yapboz parçası
-menüsünden Hirelane'i sabitle.
+menüsünden HirePerch'i sabitle.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/02-capture.svg" />
-  <img src="docs/readme/hirelane/tr/02-capture.svg" alt="Northwind Labs'in bir iş ilanında eklenti pozisyonu, şirketi ve konumu gösterir; Hirelane'e kaydet ilanı panona ekler." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/02-capture.svg" />
+  <img src="docs/readme/hireperch/tr/02-capture.svg" alt="Northwind Labs'in bir iş ilanında eklenti pozisyonu, şirketi ve konumu gösterir; HirePerch'e kaydet ilanı panona ekler." width="100%" />
 </picture>
 
 <details>
 <summary>Ekran görüntüsü: eklenti penceresi (arayüz İngilizce)</summary>
 
-<img src="docs/screenshots/extension-popup.png" alt="İlanın pozisyonu, şirketi, konumu ve linkiyle eklenti penceresi; Save to Hirelane ve Fill this form butonları" width="300">
+<img src="docs/screenshots/extension-popup.png" alt="İlanın pozisyonu, şirketi, konumu ve linkiyle eklenti penceresi; Save to HirePerch ve Fill this form butonları" width="300">
 
 </details>
 
@@ -213,18 +238,18 @@ cd extension && npm ci && npm run build
 Chrome'da `chrome://extensions` sayfasını aç, **Geliştirici modu**'nu aç, **Paketlenmemiş öğe yükle**'yi
 seç ve `extension/dist` klasörünü göster.
 
-Bağlamak için Hirelane'de **Ayarlar**'ı aç ve **Eklentiyi bağla**'ya tıkla. Eklentide Hirelane'i
+Bağlamak için HirePerch'te **Ayarlar**'ı aç ve **Eklentiyi bağla**'ya tıkla. Eklentide HirePerch'i
 açtığın adresi (örneğin `localhost:3000`) ve 6 haneli kodu gir. Kod bir kez çalışır ve 10 dakika
 sonra geçersiz olur; böylece şifreni eklentiye hiç yazmazsın. İstersen e-posta ve şifreyle giriş
 de duruyor.
 
-Eklenti bir sayfayı sadece butonlarından birine tıkladığında okur ve sadece senin Hirelane
+Eklenti bir sayfayı sadece butonlarından birine tıkladığında okur ve sadece senin HirePerch
 sunucunla konuşur. Başka sitelere erişim izni istemez: sunucun onu CORS üzerinden kabul eder.
 [Gizlilik politikasına](docs/PRIVACY.md) bak.
 
 ## Yapay zekâ
 
-Bir sağlayıcı seçene kadar yapay zekâ kapalıdır. Hirelane onu üç iş için kullanır:
+Bir sağlayıcı seçene kadar yapay zekâ kapalıdır. HirePerch onu üç iş için kullanır:
 
 | Özellik | Ne yapar |
 | --- | --- |
@@ -233,8 +258,8 @@ Bir sağlayıcı seçene kadar yapay zekâ kapalıdır. Hirelane onu üç iş i�
 | Form cevapları | Başvuru formundaki açık soruları, her seferinde bir soru olmak üzere, sorunun dilinde ya da profilinde seçtiğin dilde cevaplar. |
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/04-match.svg" />
-  <img src="docs/readme/hirelane/tr/04-match.svg" alt="Kestrel Pay'deki Backend Engineer (Java) pozisyonu için örnek CV eşleştirmesi: 100 üzerinden 70, eşleşen beceriler ve CV'de olmayan Kafka." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/04-match.svg" />
+  <img src="docs/readme/hireperch/tr/04-match.svg" alt="Kestrel Pay'deki Backend Engineer (Java) pozisyonu için örnek CV eşleştirmesi: 100 üzerinden 70, eşleşen beceriler ve CV'de olmayan Kafka." width="100%" />
 </picture>
 
 Yukarıdaki skor ve beceriler bir örnek; gerçek sonuçlar CV'ne, ilana ve modele göre değişir.
@@ -242,12 +267,12 @@ Yukarıdaki skor ve beceriler bir örnek; gerçek sonuçlar CV'ne, ilana ve mode
 Sağlayıcıyı `.env` dosyasında seç:
 
 ```bash
-HIRELANE_AI_PROVIDER=ollama            # local: nothing leaves your machine
-HIRELANE_AI_MODEL=qwen2.5:3b           # optional, default llama3.1:8b
+HIREPERCH_AI_PROVIDER=ollama            # local: nothing leaves your machine
+HIREPERCH_AI_MODEL=qwen2.5:3b           # optional, default llama3.1:8b
 
-HIRELANE_AI_PROVIDER=google-genai      # or a hosted model: postings, résumé text and answers are sent to it
+HIREPERCH_AI_PROVIDER=google-genai      # or a hosted model: postings, résumé text and answers are sent to it
 GEMINI_API_KEY=...
-HIRELANE_AI_PROVIDER=openai
+HIREPERCH_AI_PROVIDER=openai
 OPENAI_API_KEY=...
 ```
 
@@ -387,6 +412,6 @@ Bir güvenlik açığı mı buldun? [SECURITY.md](SECURITY.md) dosyasına bak.
 [MIT](LICENSE)
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/tr/still/11-ticket.svg" />
-  <img src="docs/readme/hirelane/tr/11-ticket.svg" alt="Hirelane: kendi sunucunda çalışır, yerel yapay zekâ isteğe bağlı, MIT lisanslı. Sonraki durak: teklif." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/tr/still/11-ticket.svg" />
+  <img src="docs/readme/hireperch/tr/11-ticket.svg" alt="HirePerch: kendi sunucunda çalışır, yerel yapay zekâ isteğe bağlı, MIT lisanslı. Sonraki durak: teklif." width="100%" />
 </picture>

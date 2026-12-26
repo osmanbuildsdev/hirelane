@@ -3,15 +3,15 @@
 **English** · [Türkçe](README.tr.md)
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/01-hirelane.svg" />
-  <img src="docs/readme/hirelane/en/01-hirelane.svg" alt="Hirelane: your job search, in one lane. A self-hosted tracker that follows each application from saved posting to offer." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/01-hireperch.svg" />
+  <img src="docs/readme/hireperch/en/01-hireperch.svg" alt="HirePerch: your job search, in one place. A self-hosted tracker that follows each application from saved posting to offer." width="100%" />
 </picture>
 
 A self-hosted, open-source job application tracker. Save postings from any job site, follow every
 application on one board, and let a browser extension fill application forms from your own profile.
 AI features are optional and can run on your own machine with Ollama.
 
-[![CI](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml/badge.svg)](https://github.com/osmanbuildsdev/hirelane/actions/workflows/ci.yml)
+[![CI](https://github.com/osmanbuildsdev/hireperch/actions/workflows/ci.yml/badge.svg)](https://github.com/osmanbuildsdev/hireperch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E6B52.svg)](LICENSE)
 ![Java 21](https://img.shields.io/badge/Java-21-1E6B52?logo=openjdk&logoColor=white)
 ![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4.1-1E6B52?logo=springboot&logoColor=white)
@@ -24,7 +24,7 @@ AI features are optional and can run on your own machine with Ollama.
 
 > Status: v0.1. Feedback and bug reports are welcome.
 
-## Why Hirelane?
+## Why HirePerch?
 
 Job hunting across LinkedIn, Kariyer.net, company career pages and referrals gets messy fast: which
 role did you apply to, with which résumé, and who never replied? Hosted trackers solve this but keep
@@ -38,8 +38,8 @@ your job search on their servers and charge for the useful parts.
   and links go straight into form fields and are never part of a prompt.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/09-private.svg" />
-  <img src="docs/readme/hirelane/en/09-private.svg" alt="Contact details go from your profile straight into form fields, while your answer bank goes to the AI. In this example the AI is a local Ollama model." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/09-private.svg" />
+  <img src="docs/readme/hireperch/en/09-private.svg" alt="Contact details go from your profile straight into form fields, while your answer bank goes to the AI. In this example the AI is a local Ollama model." width="100%" />
 </picture>
 
 ## Features
@@ -51,18 +51,18 @@ and filters. Each application keeps its own timeline, notes, the résumé you se
 score against the posting.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/03-board.svg" />
-  <img src="docs/readme/hirelane/en/03-board.svg" alt="You drag a card from Saved to Applied, Interview and Offer on the Hirelane board. Its notes, résumé and timeline stay with it." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/03-board.svg" />
+  <img src="docs/readme/hireperch/en/03-board.svg" alt="You drag a card from Saved to Applied, Interview and Offer on the HirePerch board. Its notes, résumé and timeline stay with it." width="100%" />
 </picture>
 
 <details>
 <summary>Screenshot: the board with demo data</summary>
 
-<img src="docs/screenshots/board.png" alt="Hirelane board with applications in Saved, Applied, Interview and Offer columns" width="900">
+<img src="docs/screenshots/board.png" alt="HirePerch board with applications in Saved, Applied, Interview and Offer columns" width="900">
 
 </details>
 
-<img src="docs/screenshots/application.png" alt="Application drawer with a résumé match score of 70, matched and missing skills" width="900">
+<img src="docs/screenshots/application.png" alt="Application drawer with a résumé match score of 70, matched skills and a suggestion" width="900">
 
 ### See what works
 
@@ -70,8 +70,8 @@ The dashboard shows your response rate, how long companies take to reply, how fa
 and which sources actually answer.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/08-insights.svg" />
-  <img src="docs/readme/hirelane/en/08-insights.svg" alt="Demo dashboard figures: 20 applications sent, 10 replies (50%), 5 interviews and a median reply time of 8 days." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/08-insights.svg" />
+  <img src="docs/readme/hireperch/en/08-insights.svg" alt="Demo dashboard figures: 20 applications sent, 10 replies (50%), 5 interviews and a median reply time of 8 days." width="100%" />
 </picture>
 
 <details>
@@ -86,8 +86,8 @@ in Settings (7 by default). You decide what happens next: mark the reminder done
 dismiss it.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/07-reminders.svg" />
-  <img src="docs/readme/hirelane/en/07-reminders.svg" alt="Example follow-up reminder: Tandem Bank has not replied to a Java Developer application in 28 days." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/07-reminders.svg" />
+  <img src="docs/readme/hireperch/en/07-reminders.svg" alt="Example follow-up reminder: Tandem Bank has not replied to a Java Developer application in 28 days." width="100%" />
 </picture>
 
 ### Fill application forms
@@ -97,20 +97,20 @@ your résumé PDF come straight from your profile. Open questions such as "Why d
 here?" are answered by the AI for that posting, using your profile, your résumé and your own answers.
 
 Every filled field is highlighted: **green** came from your profile, **yellow** was written by the AI,
-**orange** is a weak answer worth a second look. Hirelane never presses submit, never overwrites what
+**orange** is a weak answer worth a second look. HirePerch never presses submit, never overwrites what
 you typed, and leaves some questions to you on purpose: how you heard about the job, work
 authorization, visa and sponsorship, equal-opportunity surveys and consent boxes. Check the
 highlighted fields, answer the blank ones yourself, then submit.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/05-form.svg" />
-  <img src="docs/readme/hirelane/en/05-form.svg" alt="Fill this form puts profile details and the résumé into the form and an AI draft into an open question. How did you hear about us and work authorization stay blank, and you press Submit." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/05-form.svg" />
+  <img src="docs/readme/hireperch/en/05-form.svg" alt="Fill this form puts profile details and the résumé into the form and an AI draft into an open question. How did you hear about us and work authorization stay blank, and you press Submit." width="100%" />
 </picture>
 
 <details>
 <summary>Screenshot: a form filled by the extension</summary>
 
-<img src="docs/screenshots/extension-autofill.png" alt="An application form filled by Hirelane: contact fields in green, AI answers in yellow, 'How did you hear about us' and work authorization left empty" width="900">
+<img src="docs/screenshots/extension-autofill.png" alt="An application form filled by HirePerch: contact fields in green, AI answers in yellow, 'How did you hear about us' and work authorization left empty" width="900">
 
 </details>
 
@@ -121,8 +121,8 @@ answers to questions forms keep asking; the AI keeps their ideas and tone and re
 posting.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/06-answers.svg" />
-  <img src="docs/readme/hirelane/en/06-answers.svg" alt="A saved answer to Why work here? becomes an AI draft tailored to Kestrel Pay, marked for you to review before use." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/06-answers.svg" />
+  <img src="docs/readme/hireperch/en/06-answers.svg" alt="A saved answer to Why work here? becomes an AI draft tailored to Kestrel Pay, marked for you to review before use." width="100%" />
 </picture>
 
 <details>
@@ -145,8 +145,8 @@ interfaces, and a [REST API](#api) with OpenAPI docs.
 You need [Docker](https://docs.docker.com/get-docker/).
 
 ```bash
-git clone https://github.com/osmanbuildsdev/hirelane.git && cd hirelane
-cp .env.example .env        # set POSTGRES_PASSWORD and HIRELANE_JWT_SECRET (openssl rand -base64 48)
+git clone https://github.com/osmanbuildsdev/hireperch.git && cd hireperch
+cp .env.example .env        # set POSTGRES_PASSWORD and HIREPERCH_JWT_SECRET (openssl rand -base64 48)
 docker compose up -d --build
 ```
 
@@ -154,15 +154,15 @@ Open <http://localhost:3000> and create an account. The first build takes a few 
 releases are published you can drop `--build` and pull the prebuilt images instead.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/10-compose.svg" />
-  <img src="docs/readme/hirelane/en/10-compose.svg" alt="docker compose up -d --build starts PostgreSQL, the Spring Boot API and the React web app; then open localhost:3000." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/10-compose.svg" />
+  <img src="docs/readme/hireperch/en/10-compose.svg" alt="docker compose up -d --build starts PostgreSQL, the Spring Boot API and the React web app; then open localhost:3000." width="100%" />
 </picture>
 
-**Want to look around first?** Set `HIRELANE_DEMO=true` in `.env` and sign in as
-`demo@hirelane.dev` / `hirelane-demo` to see 25 sample applications. Never use the demo flag on a
+**Want to look around first?** Set `HIREPERCH_DEMO=true` in `.env` and sign in as
+`demo@hireperch.dev` / `hireperch-demo` to see 25 sample applications. Never use the demo flag on a
 real server.
 
-**With local AI:** set `HIRELANE_AI_PROVIDER=ollama` in `.env`, then run
+**With local AI:** set `HIREPERCH_AI_PROVIDER=ollama` in `.env`, then run
 `docker compose --profile ai up -d --build`. The first start downloads the model; see [AI](#ai) for
 smaller ones.
 
@@ -170,34 +170,59 @@ Upgrade with `git pull && docker compose up -d --build`. Your data lives in the 
 `uploads` volumes. Back it up with:
 
 ```bash
-docker compose exec postgres pg_dump -U hirelane hirelane > backup.sql
+docker compose exec postgres pg_dump -U hireperch hireperch > backup.sql
 ```
+
+### Upgrading from Hirelane
+
+HirePerch was called Hirelane. Docker names its volumes after the project, so tell it to keep using
+the old ones **before** you upgrade. Your data stays where it is:
+
+1. Back up: `docker compose exec postgres pg_dump -U hirelane hirelane > backup.sql`
+2. Stop the old containers with `docker compose down`. Do not add `-v`: that deletes the volumes.
+3. Add these lines to `.env`, or keep them if they are there. If you had set other `POSTGRES_*`
+   values, keep yours:
+
+   ```bash
+   COMPOSE_PROJECT_NAME=hirelane   # keeps the hirelane_pgdata and hirelane_uploads volumes
+   POSTGRES_DB=hirelane
+   POSTGRES_USER=hirelane
+   ```
+4. Rename every `HIRELANE_*` variable in `.env` to `HIREPERCH_*`, keeping the values. The old names
+   still work for one release, with a warning in the backend log.
+5. Run `git pull && docker compose up -d --build`.
+
+An empty app after upgrading means step 3 was missed. Nothing is lost: run `docker compose down`,
+fix `.env` and start again. For local development with `docker-compose.dev.yml`, run
+`docker compose -p hirelane-dev -f docker-compose.dev.yml up -d` and start the backend with
+`HIREPERCH_DB_URL=jdbc:postgresql://localhost:5432/hirelane`, `HIREPERCH_DB_USER=hirelane` and
+`HIREPERCH_DB_PASSWORD=hirelane`.
 
 ## Browser extension
 
 The Chrome extension (Manifest V3) does two things:
 
-- **Save to Hirelane** reads the job posting on the open tab (role, company, location, description)
+- **Save to HirePerch** reads the job posting on the open tab (role, company, location, description)
   and adds it to your board. Saving the same posting twice does nothing. It reads schema.org
   JSON-LD on any site and has dedicated parsers for LinkedIn and Kariyer.net.
 - **Fill this form** fills the application form on the open tab, as described
   [above](#fill-application-forms).
 
 You don't have to open the popup for either. Press **Alt+Shift+S** to save the posting on the
-open tab (Hirelane confirms in a small notice on the page), **Alt+Shift+F** to fill a form, or
-right-click the page and choose *Save this job to Hirelane*. Change the shortcuts at
-`chrome://extensions/shortcuts`. To keep the icon in view, pin Hirelane from the puzzle piece
+open tab (HirePerch confirms in a small notice on the page), **Alt+Shift+F** to fill a form, or
+right-click the page and choose *Save this job to HirePerch*. Change the shortcuts at
+`chrome://extensions/shortcuts`. To keep the icon in view, pin HirePerch from the puzzle piece
 menu in the toolbar.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/02-capture.svg" />
-  <img src="docs/readme/hirelane/en/02-capture.svg" alt="On a Northwind Labs job posting, the extension shows the role, company and location, and Save to Hirelane adds it to your board." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/02-capture.svg" />
+  <img src="docs/readme/hireperch/en/02-capture.svg" alt="On a Northwind Labs job posting, the extension shows the role, company and location, and Save to HirePerch adds it to your board." width="100%" />
 </picture>
 
 <details>
 <summary>Screenshot: the extension popup</summary>
 
-<img src="docs/screenshots/extension-popup.png" alt="Extension popup with the posting's role, company, location and link, a Save to Hirelane button and a Fill this form button" width="300">
+<img src="docs/screenshots/extension-popup.png" alt="Extension popup with the posting's role, company, location and link, a Save to HirePerch button and a Fill this form button" width="300">
 
 </details>
 
@@ -210,18 +235,18 @@ cd extension && npm ci && npm run build
 In Chrome open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select
 `extension/dist`.
 
-To connect it, open **Settings** in Hirelane and click **Connect the extension**. In the extension,
-enter the address you open Hirelane at (for example `localhost:3000`) and the 6-digit code. The
+To connect it, open **Settings** in HirePerch and click **Connect the extension**. In the extension,
+enter the address you open HirePerch at (for example `localhost:3000`) and the 6-digit code. The
 code works once and expires after 10 minutes, so you never type your password into the extension;
 signing in with email and password is still there if you prefer.
 
-The extension reads a page only when you click one of its buttons, and talks only to your Hirelane
+The extension reads a page only when you click one of its buttons, and talks only to your HirePerch
 server. It asks for no access to other websites: your server accepts it through CORS. See the
 [privacy policy](docs/PRIVACY.md).
 
 ## AI
 
-AI is off until you pick a provider. Hirelane uses it for three things:
+AI is off until you pick a provider. HirePerch uses it for three things:
 
 | Feature | What it does |
 | --- | --- |
@@ -230,8 +255,8 @@ AI is off until you pick a provider. Hirelane uses it for three things:
 | Form answers | Writes answers to open questions on an application form, one question at a time, in the question's language or the one you choose in your profile. |
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/04-match.svg" />
-  <img src="docs/readme/hirelane/en/04-match.svg" alt="Example résumé match for a Backend Engineer (Java) role at Kestrel Pay: 70 out of 100, with matched skills and Kafka missing from the résumé." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/04-match.svg" />
+  <img src="docs/readme/hireperch/en/04-match.svg" alt="Example résumé match for a Backend Engineer (Java) role at Kestrel Pay: 70 out of 100, with matched skills and Kafka missing from the résumé." width="100%" />
 </picture>
 
 The score and skills above are an example; real results depend on your résumé, the posting and the
@@ -240,12 +265,12 @@ model.
 Choose a provider in `.env`:
 
 ```bash
-HIRELANE_AI_PROVIDER=ollama            # local: nothing leaves your machine
-HIRELANE_AI_MODEL=qwen2.5:3b           # optional, default llama3.1:8b
+HIREPERCH_AI_PROVIDER=ollama            # local: nothing leaves your machine
+HIREPERCH_AI_MODEL=qwen2.5:3b           # optional, default llama3.1:8b
 
-HIRELANE_AI_PROVIDER=google-genai      # or a hosted model: postings, résumé text and answers are sent to it
+HIREPERCH_AI_PROVIDER=google-genai      # or a hosted model: postings, résumé text and answers are sent to it
 GEMINI_API_KEY=...
-HIRELANE_AI_PROVIDER=openai
+HIREPERCH_AI_PROVIDER=openai
 OPENAI_API_KEY=...
 ```
 
@@ -384,6 +409,6 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 [MIT](LICENSE)
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hirelane/en/still/11-ticket.svg" />
-  <img src="docs/readme/hirelane/en/11-ticket.svg" alt="Hirelane: self-hosted, optional local AI, MIT licensed. Next stop: offer." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hireperch/en/still/11-ticket.svg" />
+  <img src="docs/readme/hireperch/en/11-ticket.svg" alt="HirePerch: self-hosted, optional local AI, MIT licensed. Next stop: offer." width="100%" />
 </picture>
