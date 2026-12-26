@@ -8,7 +8,8 @@ public record JwtProperties(String secret, Duration accessTokenTtl, Duration ref
 
   public JwtProperties {
     if (secret == null || secret.getBytes(java.nio.charset.StandardCharsets.UTF_8).length < 32) {
-      throw new IllegalStateException("hireperch.security.jwt.secret must be at least 32 bytes");
+      throw new IllegalStateException(
+          "HIREPERCH_JWT_SECRET must be at least 32 bytes (openssl rand -base64 48)");
     }
   }
 }
