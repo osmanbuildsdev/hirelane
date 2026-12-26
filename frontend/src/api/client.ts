@@ -1,6 +1,6 @@
 import { useAuthStore } from '@/features/auth/store'
 
-/** RFC 9457 Problem Details, as returned by the Hirelane API. */
+/** RFC 9457 Problem Details, as returned by the HirePerch API. */
 export type Problem = {
   status: number
   title?: string

@@ -1,6 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { TokenResponse } from '@/api/client'
+import { moveStorageKey } from '@/lib/legacyStorage'
+
+moveStorageKey('hirelane.auth', 'hireperch.auth')
 
 type AuthState = {
   /** Kept in memory only. */
@@ -20,7 +23,7 @@ export const useAuthStore = create<AuthState>()(
       clear: () => set({ accessToken: null, refreshToken: null }),
     }),
     {
-      name: 'hirelane.auth',
+      name: 'hireperch.auth',
       partialize: (s) => ({ refreshToken: s.refreshToken }),
     },
   ),
