@@ -1,4 +1,4 @@
-# Contributing to Hirelane
+# Contributing to HirePerch
 
 Thanks for helping. Small, focused pull requests are easiest to review.
 
