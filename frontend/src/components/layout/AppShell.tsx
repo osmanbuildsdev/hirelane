@@ -72,7 +72,7 @@ export function AppShell() {
       <aside aria-label={t('nav.main')} className="flex flex-[1_1_232px] flex-col gap-0.5 border-r border-line bg-sidebar px-2.5 py-3.5 md:max-w-[232px]">
         <div className="flex items-center gap-2.5 px-2 pt-1 pb-3.5 text-[15px] font-semibold">
           <Logo />
-          Hirelane
+          HirePerch
         </div>
         <nav className="flex flex-col gap-0.5">
           {items.map((item) => (
