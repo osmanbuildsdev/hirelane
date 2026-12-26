@@ -37,8 +37,8 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: |
-            ghcr.io/${{ github.repository_owner }}/hirelane-${{ matrix.component }}
-            name=${{ env.DOCKERHUB_USERNAME }}/hirelane-${{ matrix.component }},enable=${{ env.DOCKERHUB_USERNAME != '' }}
+            ghcr.io/${{ github.repository_owner }}/hireperch-${{ matrix.component }}
+            name=${{ env.DOCKERHUB_USERNAME }}/hireperch-${{ matrix.component }},enable=${{ env.DOCKERHUB_USERNAME != '' }}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -74,11 +74,11 @@ jobs:
           node -e "const f='public/manifest.json',m=require('./'+f);m.version='${version%%-*}';require('fs').writeFileSync(f,JSON.stringify(m,null,2)+'\n')"
       - run: npm test
       - run: npm run build
-      - run: cd dist && zip -r "../hirelane-extension-${GITHUB_REF_NAME}.zip" .
+      - run: cd dist && zip -r "../hireperch-extension-${GITHUB_REF_NAME}.zip" .
       - uses: actions/upload-artifact@v4
         with:
           name: extension
-          path: extension/hirelane-extension-*.zip
+          path: extension/hireperch-extension-*.zip
 
   release:
     needs: [images, extension]
@@ -91,4 +91,4 @@ jobs:
         with:
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
-          files: hirelane-extension-*.zip
+          files: hireperch-extension-*.zip
