@@ -34,7 +34,9 @@ services:
       HIREPERCH_DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-hireperch}
       HIREPERCH_DB_USER: ${POSTGRES_USER:-hireperch}
       HIREPERCH_DB_PASSWORD: ${POSTGRES_PASSWORD}
-      HIREPERCH_JWT_SECRET: ${HIREPERCH_JWT_SECRET:-${HIRELANE_JWT_SECRET:?Set HIREPERCH_JWT_SECRET in .env (openssl rand -base64 48)}}
+      # Required: the backend refuses to start when it is empty. Compose cannot check that here, as it
+      # evaluates a nested required variable even when the new name is set.
+      HIREPERCH_JWT_SECRET: ${HIREPERCH_JWT_SECRET:-${HIRELANE_JWT_SECRET:-}}
       HIREPERCH_AI_PROVIDER: ${HIREPERCH_AI_PROVIDER:-${HIRELANE_AI_PROVIDER:-none}}
       HIREPERCH_AI_MODEL: ${HIREPERCH_AI_MODEL:-${HIRELANE_AI_MODEL:-}}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
