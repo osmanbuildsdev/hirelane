@@ -31,7 +31,7 @@ export type FieldKind = 'text' | 'email' | 'tel' | 'url' | 'number' | 'date' | '
 
 /** One fillable control on the page (a radio group counts as one), as the scanner saw it. */
 export type FormField = {
-  /** Stable within the page: stored on the element as data-hirelane-id. */
+  /** Stable within the page: stored on the element as data-hireperch-id. */
   id: string
   kind: FieldKind
   /** The question a person reads next to the control. */

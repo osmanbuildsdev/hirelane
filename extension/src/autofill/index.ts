@@ -5,7 +5,7 @@ import type { FillOp, ScanResult } from './types'
 
 declare global {
   interface Window {
-    __hirelaneAutofill?: {
+    __hirePerchAutofill?: {
       scan(): ScanResult
       fill(ops: FillOp[]): number
       banner(text: string, tone?: 'info' | 'ok' | 'warn', hideAfterMs?: number): void
@@ -15,7 +15,7 @@ declare global {
 
 // Injected by the background worker with chrome.scripting.executeScript, only after the user
 // clicks "Fill this form" in the popup. It reads and fills the page; it sends nothing anywhere.
-window.__hirelaneAutofill ??= {
+window.__hirePerchAutofill ??= {
   scan() {
     let job: ScanResult['job'] = { url: location.href, title: '', companyName: '', description: '' }
     try {

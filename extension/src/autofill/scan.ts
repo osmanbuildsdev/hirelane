@@ -1,9 +1,9 @@
 import { oneLine } from '../content/text'
 import type { FieldKind, FormField } from './types'
 
-/** Marks Hirelane's own UI (the banner) so it is never scanned or filled. */
-export const UI_ATTR = 'data-hirelane-ui'
-export const ID_ATTR = 'data-hirelane-id'
+/** Marks HirePerch's own UI (the banner) so it is never scanned or filled. */
+export const UI_ATTR = 'data-hireperch-ui'
+export const ID_ATTR = 'data-hireperch-id'
 
 const MAX_FIELDS = 150
 const SKIP_INPUT_TYPES = new Set([

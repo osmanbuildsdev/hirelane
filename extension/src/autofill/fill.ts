@@ -22,7 +22,7 @@ function mark(el: HTMLElement, op: FillOp) {
   const color = op.source === 'profile' ? COLORS.profile : op.low ? COLORS.low : COLORS.ai
   el.style.outline = `2px solid ${color}`
   el.style.outlineOffset = '2px'
-  el.setAttribute('data-hirelane-filled', op.source)
+  el.setAttribute('data-hireperch-filled', op.source)
   // The highlight goes away once the user edits the field themselves.
   el.addEventListener(
     'input',
@@ -123,10 +123,10 @@ let hideTimer: ReturnType<typeof setTimeout> | undefined
  *   which is right for autofill, where the user must read it before submitting
  */
 export function showBanner(doc: Document, text: string, tone: 'info' | 'ok' | 'warn' = 'info', hideAfterMs?: number) {
-  let host = doc.getElementById('hirelane-banner')
+  let host = doc.getElementById('hireperch-banner')
   if (!host) {
     host = doc.createElement('div')
-    host.id = 'hirelane-banner'
+    host.id = 'hireperch-banner'
     host.setAttribute(UI_ATTR, '')
     host.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483647;max-width:360px'
     const root = host.attachShadow({ mode: 'open' })
@@ -141,7 +141,7 @@ export function showBanner(doc: Document, text: string, tone: 'info' | 'ok' | 'w
         button{flex:none;border:0;background:none;color:#6b6862;cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
         button:hover{color:#1c1b19}
       </style>
-      <div class="box" role="status"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16"><path fill="#1E6B52" d="M3.45 0H12.55A3.45 3.45 0 0 1 16 3.45V12.55A3.45 3.45 0 0 1 12.55 16H3.45A3.45 3.45 0 0 1 0 12.55V3.45A3.45 3.45 0 0 1 3.45 0Z"/><path fill="#FAFAF9" d="M3 3H5.55V8.22C7.37 8.04 8.16 5.67 10.45 5.38V3H13V13H10.45V7.78C8.63 7.96 7.84 10.33 5.55 10.62V13H3Z"/></svg></span><p></p>
+      <div class="box" role="status"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1E6B52"/><path fill="#FAFAF9" fill-rule="evenodd" d="M138 372V184A112 112 0 0 1 354 142L430 190L356 222A112 112 0 0 1 214 290V372ZM250 144a40 40 0 1 0 .1 0Z"/><path fill="#5FE0B5" d="M113 390H399a21 21 0 0 1 0 42H113a21 21 0 0 1 0-42Z"/></svg></span><p></p>
         <button type="button" aria-label="Close">×</button></div>`
     root.querySelector('button')!.addEventListener('click', () => host!.remove())
     doc.body.append(host)

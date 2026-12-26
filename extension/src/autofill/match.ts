@@ -25,7 +25,7 @@ export function norm(s: string): string {
 }
 
 /**
- * Questions Hirelane never answers for the user: equal-opportunity surveys and consent. Answering
+ * Questions HirePerch never answers for the user: equal-opportunity surveys and consent. Answering
  * them is the person's own choice.
  */
 const SENSITIVE =
