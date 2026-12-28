@@ -1,10 +1,10 @@
 spring:
   application:
-    name: hirelane
+    name: hireperch
   datasource:
-    url: ${HIRELANE_DB_URL:jdbc:postgresql://localhost:5432/hirelane}
-    username: ${HIRELANE_DB_USER:hirelane}
-    password: ${HIRELANE_DB_PASSWORD:hirelane}
+    url: ${HIREPERCH_DB_URL:jdbc:postgresql://localhost:5432/hireperch}
+    username: ${HIREPERCH_DB_USER:hireperch}
+    password: ${HIREPERCH_DB_PASSWORD:hireperch}
   jpa:
     open-in-view: false
     hibernate:
@@ -23,11 +23,11 @@ spring:
       max-request-size: 6MB
   ai:
     retry:
-      # Hirelane does its own single retry with a timeout (see MatchService).
+      # HirePerch does its own single retry with a timeout (see MatchService).
       max-attempts: 1
     model:
       # ollama | google-genai | openai | none. Only the chosen provider is configured.
-      chat: ${HIRELANE_AI_PROVIDER:none}
+      chat: ${HIREPERCH_AI_PROVIDER:none}
       embedding: none
       image: none
       audio:
@@ -38,24 +38,24 @@ spring:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
         options:
-          model: ${HIRELANE_AI_MODEL:llama3.1:8b}
+          model: ${HIREPERCH_AI_MODEL:llama3.1:8b}
           temperature: 0.1
     google:
       genai:
         api-key: ${GEMINI_API_KEY:}
         chat:
           options:
-            model: ${HIRELANE_AI_MODEL:gemini-2.5-flash}
+            model: ${HIREPERCH_AI_MODEL:gemini-2.5-flash}
             temperature: 0.1
     openai:
       api-key: ${OPENAI_API_KEY:}
       chat:
         options:
-          model: ${HIRELANE_AI_MODEL:gpt-4.1-mini}
+          model: ${HIREPERCH_AI_MODEL:gpt-4.1-mini}
           temperature: 0.1
 
 server:
-  port: ${HIRELANE_PORT:8080}
+  port: ${HIREPERCH_PORT:8080}
   error:
     include-stacktrace: never
 
@@ -71,24 +71,24 @@ springdoc:
   swagger-ui:
     path: /api/docs
 
-hirelane:
+hireperch:
   cors:
-    allowed-origins: ${HIRELANE_CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
-    allowed-origin-patterns: ${HIRELANE_EXTENSION_ORIGINS:chrome-extension://*}
+    allowed-origins: ${HIREPERCH_CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+    allowed-origin-patterns: ${HIREPERCH_EXTENSION_ORIGINS:chrome-extension://*}
   security:
     jwt:
       # At least 32 bytes. Generate one with: openssl rand -base64 48
-      secret: ${HIRELANE_JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+      secret: ${HIREPERCH_JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
       access-token-ttl: 15m
       refresh-token-ttl: 14d
   ai:
-    provider: ${HIRELANE_AI_PROVIDER:none}
+    provider: ${HIREPERCH_AI_PROVIDER:none}
     timeout: 30s
     max-input-chars: 6000
   storage:
-    path: ${HIRELANE_STORAGE_PATH:./data/uploads}
+    path: ${HIREPERCH_STORAGE_PATH:${DEFAULT_STORAGE_PATH:./data/uploads}}
   reminders:
     cron: "0 0 * * * *"
   demo:
-    # Seeds demo@hirelane.dev with 25 applications. For screenshots and trying it out only.
-    enabled: ${HIRELANE_DEMO:false}
+    # Seeds demo@hireperch.dev with 25 applications. For screenshots and trying it out only.
+    enabled: ${HIREPERCH_DEMO:false}

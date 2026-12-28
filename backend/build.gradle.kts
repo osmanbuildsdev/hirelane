@@ -6,7 +6,7 @@ plugins {
     id("com.diffplug.spotless") version "8.12.0"
 }
 
-group = "com.hirelane"
+group = "com.hireperch"
 version = "0.1.0-SNAPSHOT"
 
 java {
@@ -95,7 +95,7 @@ tasks.check {
 }
 
 tasks.bootJar {
-    archiveFileName = "hirelane.jar"
+    archiveFileName = "hireperch.jar"
 }
 
 tasks.jar {

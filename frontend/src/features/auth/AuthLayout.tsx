@@ -29,7 +29,7 @@ export function AuthLayout({ title, children }: { title: string; children: React
       </main>
       <footer className="flex gap-3.5 text-xs text-muted">
         <span>v0.1.0</span>
-        <a className="hover:text-ink" href="https://github.com/osmanbuildsdev/hirelane">GitHub</a>
+        <a className="hover:text-ink" href="https://github.com/osmanbuildsdev/hireperch">GitHub</a>
       </footer>
     </div>
   )

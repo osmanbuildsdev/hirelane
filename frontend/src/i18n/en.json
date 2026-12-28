@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "Your job search, in one lane."
+    "tagline": "Your job search, in one place."
   },
   "nav": {
     "board": "Board",
@@ -25,7 +25,7 @@
     "WITHDRAWN": "Withdrawn"
   },
   "auth": {
-    "signInTitle": "Sign in to Hirelane",
+    "signInTitle": "Sign in to HirePerch",
     "signUpTitle": "Create your account",
     "email": "Email",
     "password": "Password",
@@ -73,7 +73,7 @@
     "save": "Save changes",
     "saved": "Saved",
     "ai": "AI matching",
-    "aiOff": "Off. Set HIRELANE_AI_PROVIDER on the server to ollama, google-genai or openai.",
+    "aiOff": "Off. Set HIREPERCH_AI_PROVIDER on the server to ollama, google-genai or openai.",
     "aiOn": "{{provider}} · {{model}}",
     "aiLocal": "Runs locally. Résumés and postings stay on your server.",
     "aiCloud": "Résumé and posting text is sent to this provider when you run a match.",
@@ -83,14 +83,14 @@
     "copied": "Copied",
     "pairConnect": "Connect the extension",
     "pairNewCode": "New code",
-    "pairInstructions": "Open the Hirelane extension, enter the server address above and this code. It works once.",
+    "pairInstructions": "Open the HirePerch extension, enter the server address above and this code. It works once.",
     "pairCodeLabel": "Connection code {{code}}",
     "pairExpires": "Expires in {{time}}",
     "pairExpired": "The code expired. Create a new one."
   },
   "errors": {
     "generic": "Something went wrong. Try again.",
-    "network": "Can't reach the Hirelane server."
+    "network": "Can't reach the HirePerch server."
   },
   "source": {
     "LINKEDIN": "LinkedIn",
@@ -272,7 +272,7 @@
   },
   "profile": {
     "title": "Profile",
-    "privacy": "The browser extension fills application forms with these details. They stay on your Hirelane server. Your name, contact details, address, birth date and links are never sent to the AI provider.",
+    "privacy": "The browser extension fills application forms with these details. They stay on your HirePerch server. Your name, contact details, address, birth date and links are never sent to the AI provider.",
     "import": "Fill from résumé",
     "importing": "Reading your résumé…",
     "importHint": "The AI reads your default résumé and fills the fields that are still empty. Check them, then save.",

@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "İş aramanın tek şeridi."
+    "tagline": "İş arayışın tek bir yerde."
   },
   "nav": {
     "board": "Pano",
@@ -25,7 +25,7 @@
     "WITHDRAWN": "Geri çekildi"
   },
   "auth": {
-    "signInTitle": "Hirelane'e giriş yap",
+    "signInTitle": "HirePerch'e giriş yap",
     "signUpTitle": "Hesabını oluştur",
     "email": "E-posta",
     "password": "Şifre",
@@ -73,7 +73,7 @@
     "save": "Değişiklikleri kaydet",
     "saved": "Kaydedildi",
     "ai": "Yapay zekâ eşleştirmesi",
-    "aiOff": "Kapalı. Sunucuda HIRELANE_AI_PROVIDER değerini ollama, google-genai veya openai yap.",
+    "aiOff": "Kapalı. Sunucuda HIREPERCH_AI_PROVIDER değerini ollama, google-genai veya openai yap.",
     "aiOn": "{{provider}} · {{model}}",
     "aiLocal": "Yerelde çalışır. CV'ler ve ilanlar sunucunda kalır.",
     "aiCloud": "Eşleştirme çalıştırdığında CV ve ilan metni bu sağlayıcıya gönderilir.",
@@ -83,14 +83,14 @@
     "copied": "Kopyalandı",
     "pairConnect": "Eklentiyi bağla",
     "pairNewCode": "Yeni kod",
-    "pairInstructions": "Hirelane eklentisini aç, yukarıdaki sunucu adresini ve bu kodu gir. Kod bir kez çalışır.",
+    "pairInstructions": "HirePerch eklentisini aç, yukarıdaki sunucu adresini ve bu kodu gir. Kod bir kez çalışır.",
     "pairCodeLabel": "Bağlantı kodu {{code}}",
     "pairExpires": "{{time}} içinde geçersiz olacak",
     "pairExpired": "Kodun süresi doldu. Yeni bir kod oluştur."
   },
   "errors": {
     "generic": "Bir şeyler ters gitti. Tekrar dene.",
-    "network": "Hirelane sunucusuna ulaşılamıyor."
+    "network": "HirePerch sunucusuna ulaşılamıyor."
   },
   "source": {
     "LINKEDIN": "LinkedIn",
@@ -272,7 +272,7 @@
   },
   "profile": {
     "title": "Profil",
-    "privacy": "Tarayıcı eklentisi başvuru formlarını bu bilgilerle doldurur. Hepsi kendi Hirelane sunucunda durur. Adın, iletişim bilgilerin, adresin, doğum tarihin ve linklerin yapay zekâ sağlayıcısına hiçbir zaman gönderilmez.",
+    "privacy": "Tarayıcı eklentisi başvuru formlarını bu bilgilerle doldurur. Hepsi kendi HirePerch sunucunda durur. Adın, iletişim bilgilerin, adresin, doğum tarihin ve linklerin yapay zekâ sağlayıcısına hiçbir zaman gönderilmez.",
     "import": "CV'den doldur",
     "importing": "CV'n okunuyor…",
     "importHint": "Yapay zekâ varsayılan CV'ni okur ve boş kalan alanları doldurur. Kontrol et, sonra kaydet.",

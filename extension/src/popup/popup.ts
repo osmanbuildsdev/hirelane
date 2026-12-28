@@ -45,7 +45,7 @@ async function readActiveTab(): Promise<CapturedJob> {
   if (!tab?.id || !tab.url || !/^https?:/.test(tab.url)) throw new Error('unreadable')
   const target = { tabId: tab.id }
   await chrome.scripting.executeScript({ target, files: ['content.js'] })
-  const [result] = await chrome.scripting.executeScript({ target, func: () => window.__hirelaneCapture })
+  const [result] = await chrome.scripting.executeScript({ target, func: () => window.__hirePerchCapture })
   const value = result?.result as CapturedJob | { error: string } | undefined
   if (!value || 'error' in value) throw new Error('unreadable')
   return value
@@ -154,7 +154,7 @@ fillButton.addEventListener('click', async () => {
   fillButton.textContent = t('filling')
   try {
     // The worker does the work, so it finishes even if this popup closes.
-    const r = (await chrome.runtime.sendMessage({ type: 'hirelane.autofill', tabId: tab.id })) as AutofillResult | undefined
+    const r = (await chrome.runtime.sendMessage({ type: 'hireperch.autofill', tabId: tab.id })) as AutofillResult | undefined
     if (!r) say(t('unreachable'))
     else if (r.ok) say(t('doneSummary', { n: r.filled }), true)
     else if (r.error === 'signedOut') {

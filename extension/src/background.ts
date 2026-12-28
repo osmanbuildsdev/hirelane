@@ -31,7 +31,7 @@ async function run<T>(call: (allFrames: boolean) => Promise<T>): Promise<T> {
 async function scanTab(tabId: number): Promise<FrameScan[]> {
   await run((allFrames) => chrome.scripting.executeScript({ target: { tabId, allFrames }, files: ['autofill.js'] }))
   const results = await run((allFrames) =>
-    chrome.scripting.executeScript({ target: { tabId, allFrames }, func: () => window.__hirelaneAutofill?.scan() ?? null }),
+    chrome.scripting.executeScript({ target: { tabId, allFrames }, func: () => window.__hirePerchAutofill?.scan() ?? null }),
   )
   return results.flatMap((r) => (r.result ? [{ frameId: r.frameId, scan: r.result as ScanResult }] : []))
 }
@@ -40,7 +40,7 @@ async function fillFrame(tabId: number, frameId: number, ops: FillOp[]): Promise
   if (ops.length === 0) return 0
   const [r] = await chrome.scripting.executeScript({
     target: { tabId, frameIds: [frameId] },
-    func: (o: FillOp[]) => window.__hirelaneAutofill?.fill(o) ?? 0,
+    func: (o: FillOp[]) => window.__hirePerchAutofill?.fill(o) ?? 0,
     args: [ops],
   })
   return (r?.result as number | undefined) ?? 0
@@ -50,7 +50,7 @@ async function banner(tabId: number, text: string, tone: 'info' | 'ok' | 'warn',
   await chrome.scripting
     .executeScript({
       target: { tabId, frameIds: [0] },
-      func: (s: string, k: 'info' | 'ok' | 'warn', ms: number) => window.__hirelaneAutofill?.banner(s, k, ms || undefined),
+      func: (s: string, k: 'info' | 'ok' | 'warn', ms: number) => window.__hirePerchAutofill?.banner(s, k, ms || undefined),
       args: [text, tone, hideAfterMs],
     })
     .catch(() => undefined)
@@ -176,7 +176,7 @@ export async function autofill(tabId: number): Promise<AutofillResult> {
 chrome.runtime.onMessage.addListener((msg: { type?: string; tabId?: number }, sender, sendResponse) => {
   // Only the popup may ask: it is an extension page, so the message carries no tab.
   if (sender.id !== chrome.runtime.id || sender.tab) return false
-  if (msg?.type !== 'hirelane.autofill' || typeof msg.tabId !== 'number') return false
+  if (msg?.type !== 'hireperch.autofill' || typeof msg.tabId !== 'number') return false
   void autofill(msg.tabId).then(sendResponse)
   return true // keeps the channel open for the async answer
 })
@@ -184,7 +184,7 @@ chrome.runtime.onMessage.addListener((msg: { type?: string; tabId?: number }, se
 /** Reads the posting on the tab with the same content script the popup uses. */
 async function readPosting(tabId: number): Promise<CapturedJob | null> {
   await chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] })
-  const [r] = await chrome.scripting.executeScript({ target: { tabId }, func: () => window.__hirelaneCapture })
+  const [r] = await chrome.scripting.executeScript({ target: { tabId }, func: () => window.__hirePerchCapture })
   const value = r?.result as CapturedJob | { error: string } | undefined
   return value && !('error' in value) ? value : null
 }
@@ -223,8 +223,8 @@ export async function quickSave(tabId: number): Promise<QuickSaveOutcome> {
   return outcome
 }
 
-const MENU_SAVE = 'hirelane.save'
-const MENU_FILL = 'hirelane.fill'
+const MENU_SAVE = 'hireperch.save'
+const MENU_FILL = 'hireperch.fill'
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {

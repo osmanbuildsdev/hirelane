@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Hirelane is now called HirePerch** (Hirelane adı HirePerch olarak değişti), with a new logo.
+  Environment variables start with `HIREPERCH_`; the old `HIRELANE_` names are read for one more
+  release and log a warning at startup. The web app and the extension keep you signed in. The
+  Docker project, database and image names changed too: existing installs should follow
+  "Upgrading from Hirelane" in the README before updating, so they keep their data.
+
 ### Added
 
 - Connect the extension with a one-time code from Settings → Connect the extension instead of
