@@ -25,7 +25,7 @@ repositories {
 }
 
 val springAiVersion = "2.1.0"
-val shedlockVersion = "7.12.0"
+val shedlockVersion = "7.13.0"
 
 jacoco {
     toolVersion = "0.8.16"
