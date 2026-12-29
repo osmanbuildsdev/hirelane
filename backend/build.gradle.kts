@@ -40,7 +40,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
     implementation("org.flywaydb:flyway-database-postgresql")
 
     // AI: one of these is active, chosen by spring.ai.model.chat (ollama | google-genai | openai | none)
